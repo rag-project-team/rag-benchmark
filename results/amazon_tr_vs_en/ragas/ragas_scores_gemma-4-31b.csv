@@ -1,0 +1,52 @@
+﻿id,pair_id,language,type,metric,score,error,seconds,judge_model,ragas_version,timestamp
+A01_en,A01,en,A,faithfulness,1.0,,51.4,gemma-4-31b,0.4.3,2026-11-24T18:10:34+00:00
+A01_tr,A01,tr,A,faithfulness,1.0,,86.5,gemma-4-31b,0.4.3,2026-11-24T18:12:02+00:00
+A02_en,A02,en,A,faithfulness,1.0,,17.6,gemma-4-31b,0.4.3,2026-12-04T17:01:21+00:00
+A03_en,A03,en,A,faithfulness,1.0,,36.6,gemma-4-31b,0.4.3,2026-12-04T17:01:59+00:00
+A02_tr,A02,tr,A,faithfulness,1.0,,18.8,gemma-4-31b,0.4.3,2026-12-04T17:02:18+00:00
+A03_tr,A03,tr,A,faithfulness,1.0,,30.8,gemma-4-31b,0.4.3,2026-12-04T17:02:50+00:00
+A04_en,A04,en,A,faithfulness,1.0,,103.5,gemma-4-31b,0.4.3,2026-12-04T17:10:26+00:00
+A05_en,A05,en,A,faithfulness,1.0,,17.5,gemma-4-31b,0.4.3,2026-12-04T17:10:45+00:00
+A06_en,A06,en,A,faithfulness,1.0,,120.8,gemma-4-31b,0.4.3,2026-12-04T17:12:46+00:00
+A07_en,A07,en,A,faithfulness,1.0,,75.8,gemma-4-31b,0.4.3,2026-12-04T17:14:03+00:00
+A08_en,A08,en,A,faithfulness,1.0,,1549.3,gemma-4-31b,0.4.3,2026-12-04T17:39:54+00:00
+A09_en,A09,en,A,faithfulness,1.0,,45.6,gemma-4-31b,0.4.3,2026-12-04T17:40:40+00:00
+A10_en,A10,en,A,faithfulness,1.0,,23.6,gemma-4-31b,0.4.3,2026-12-04T21:06:10+00:00
+A11_en,A11,en,A,faithfulness,1.0,,15.3,gemma-4-31b,0.4.3,2026-12-04T21:06:27+00:00
+A12_en,A12,en,A,faithfulness,1.0,,13.9,gemma-4-31b,0.4.3,2026-12-04T21:06:41+00:00
+A13_en,A13,en,A,faithfulness,1.0,,7.8,gemma-4-31b,0.4.3,2026-12-04T21:06:50+00:00
+A04_tr,A04,tr,A,faithfulness,1.0,,10.6,gemma-4-31b,0.4.3,2026-12-04T21:07:02+00:00
+A05_tr,A05,tr,A,faithfulness,1.0,,83.7,gemma-4-31b,0.4.3,2026-12-04T21:08:27+00:00
+A06_tr,A06,tr,A,faithfulness,1.0,,73.8,gemma-4-31b,0.4.3,2026-12-04T21:09:41+00:00
+A07_tr,A07,tr,A,faithfulness,1.0,,93.0,gemma-4-31b,0.4.3,2026-12-04T21:11:15+00:00
+A08_tr,A08,tr,A,faithfulness,1.0,,9.2,gemma-4-31b,0.4.3,2026-12-04T21:11:26+00:00
+A09_tr,A09,tr,A,faithfulness,1.0,,23.0,gemma-4-31b,0.4.3,2026-12-04T21:11:50+00:00
+A10_tr,A10,tr,A,faithfulness,1.0,,34.3,gemma-4-31b,0.4.3,2026-12-04T21:12:25+00:00
+A11_tr,A11,tr,A,faithfulness,1.0,,89.1,gemma-4-31b,0.4.3,2026-12-04T21:13:55+00:00
+A12_tr,A12,tr,A,faithfulness,1.0,,59.5,gemma-4-31b,0.4.3,2026-12-04T21:14:55+00:00
+A13_tr,A13,tr,A,faithfulness,,APIConnectionError: Connection error.,51.8,gemma-4-31b,0.4.3,2026-12-04T21:15:48+00:00
+A14_en,A14,en,A,faithfulness,1.0,,26.6,gemma-4-31b,0.4.3,2026-12-04T21:19:01+00:00
+A15_en,A15,en,A,faithfulness,1.0,,93.5,gemma-4-31b,0.4.3,2026-12-04T21:20:35+00:00
+B01_en,B01,en,B,faithfulness,1.0,,97.0,gemma-4-31b,0.4.3,2026-12-04T21:22:13+00:00
+B02_en,B02,en,B,faithfulness,1.0,,217.9,gemma-4-31b,0.4.3,2026-12-04T21:25:52+00:00
+B03_en,B03,en,B,faithfulness,1.0,,232.0,gemma-4-31b,0.4.3,2026-12-04T21:29:45+00:00
+B04_en,B04,en,B,faithfulness,0.8333,,36.5,gemma-4-31b,0.4.3,2026-12-04T21:30:23+00:00
+C01_en,C01,en,C,faithfulness,nan,skipped: abstention (no claims to verify),0,gemma-4-31b,0.4.3,2026-12-04T21:30:24+00:00
+C02_en,C02,en,C,faithfulness,nan,skipped: abstention (no claims to verify),0,gemma-4-31b,0.4.3,2026-12-04T21:30:24+00:00
+C03_en,C03,en,C,faithfulness,nan,skipped: abstention (no claims to verify),0,gemma-4-31b,0.4.3,2026-12-04T21:30:24+00:00
+D01_en,D01,en,D,faithfulness,1.0,,52.5,gemma-4-31b,0.4.3,2026-12-04T21:31:16+00:00
+D02_en,D02,en,D,faithfulness,1.0,,113.9,gemma-4-31b,0.4.3,2026-12-04T21:33:11+00:00
+D03_en,D03,en,D,faithfulness,0.7143,,970.4,gemma-4-31b,0.4.3,2026-12-04T21:49:23+00:00
+A13_tr,A13,tr,A,faithfulness,1.0,,24.1,gemma-4-31b,0.4.3,2026-12-04T21:49:48+00:00
+A14_tr,A14,tr,A,faithfulness,1.0,,55.0,gemma-4-31b,0.4.3,2026-12-04T21:50:44+00:00
+A15_tr,A15,tr,A,faithfulness,nan,skipped: abstention (no claims to verify),0,gemma-4-31b,0.4.3,2026-12-04T21:50:45+00:00
+B01_tr,B01,tr,B,faithfulness,1.0,,48.9,gemma-4-31b,0.4.3,2026-12-04T21:51:34+00:00
+B02_tr,B02,tr,B,faithfulness,0.5,,77.2,gemma-4-31b,0.4.3,2026-12-04T21:52:52+00:00
+B03_tr,B03,tr,B,faithfulness,1.0,,80.1,gemma-4-31b,0.4.3,2026-12-04T21:54:13+00:00
+B04_tr,B04,tr,B,faithfulness,1.0,,46.2,gemma-4-31b,0.4.3,2026-12-04T21:55:00+00:00
+C01_tr,C01,tr,C,faithfulness,nan,skipped: abstention (no claims to verify),0,gemma-4-31b,0.4.3,2026-12-04T21:55:01+00:00
+C02_tr,C02,tr,C,faithfulness,nan,skipped: abstention (no claims to verify),0,gemma-4-31b,0.4.3,2026-12-04T21:55:01+00:00
+C03_tr,C03,tr,C,faithfulness,nan,skipped: abstention (no claims to verify),0,gemma-4-31b,0.4.3,2026-12-04T21:55:01+00:00
+D01_tr,D01,tr,D,faithfulness,1.0,,115.6,gemma-4-31b,0.4.3,2026-12-04T21:56:57+00:00
+D02_tr,D02,tr,D,faithfulness,1.0,,70.6,gemma-4-31b,0.4.3,2026-12-04T21:58:08+00:00
+D03_tr,D03,tr,D,faithfulness,1.0,,479.2,gemma-4-31b,0.4.3,2026-12-04T22:06:09+00:00
