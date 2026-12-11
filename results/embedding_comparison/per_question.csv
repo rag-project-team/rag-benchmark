@@ -1,0 +1,172 @@
+model,dataset,id,pair_id,type,evidence_section,hit@1,full@1,hit@3,full@3,hit@5,full@5,hit@10,full@10,first_rank,top3_sections
+intfloat/multilingual-e5-small,voyager,1,,A,Playback,1,1,1,1,1,1,1,1,1,Playback | Manufacturing | Introduction
+intfloat/multilingual-e5-small,voyager,2,,A,Manufacturing,1,1,1,1,1,1,1,1,1,Manufacturing | Playback | Contents
+intfloat/multilingual-e5-small,voyager,3,,A,Contents,1,1,1,1,1,1,1,1,1,Contents | Contents | Contents
+intfloat/multilingual-e5-small,voyager,4,,A,Contents,1,1,1,1,1,1,1,1,1,Contents | Background | Introduction
+intfloat/multilingual-e5-small,voyager,5,,A,Contents,0,0,1,1,1,1,1,1,3,Contents | Contents | Contents
+intfloat/multilingual-e5-small,voyager,6,,A,Background,1,1,1,1,1,1,1,1,1,Background | Contents | Contents
+intfloat/multilingual-e5-small,voyager,7,,A,Manufacturing,0,0,1,1,1,1,1,1,2,Contents | Manufacturing | Publications
+intfloat/multilingual-e5-small,voyager,8,,A,Publications,1,1,1,1,1,1,1,1,1,Publications | Publications | Contents
+intfloat/multilingual-e5-small,voyager,9,,A,Manufacturing,1,1,1,1,1,1,1,1,1,Manufacturing | Playback | Contents
+intfloat/multilingual-e5-small,voyager,10,,B,Background|Contents|Playback,0,0,1,0,1,0,1,1,3,Introduction | Contents | Background
+intfloat/multilingual-e5-small,voyager,11,,B,Contents,1,0,1,1,1,1,1,1,1,Contents | Contents | Publications
+intfloat/multilingual-e5-small,voyager,14,,D,Introduction|Journey,1,0,1,1,1,1,1,1,1,Journey | Introduction | Journey
+intfloat/multilingual-e5-small,voyager,15,,D,Contents,1,0,1,1,1,1,1,1,1,Contents | Contents | Contents
+intfloat/multilingual-e5-small,amazon_en,A01_en,A01,A,P1,1,1,1,1,1,1,1,1,1,P1 | P2 | P5
+intfloat/multilingual-e5-small,amazon_en,A02_en,A02,A,P1,1,1,1,1,1,1,1,1,1,P1 | P5 | P2
+intfloat/multilingual-e5-small,amazon_en,A03_en,A03,A,P1,1,1,1,1,1,1,1,1,1,P1 | P5 | P2
+intfloat/multilingual-e5-small,amazon_en,A04_en,A04,A,P1,1,1,1,1,1,1,1,1,1,P1 | P2 | P5
+intfloat/multilingual-e5-small,amazon_en,A05_en,A05,A,P1,1,1,1,1,1,1,1,1,1,P1 | P2 | P3
+intfloat/multilingual-e5-small,amazon_en,A06_en,A06,A,P1,1,1,1,1,1,1,1,1,1,P1 | P4 | P2
+intfloat/multilingual-e5-small,amazon_en,A07_en,A07,A,P2,1,1,1,1,1,1,1,1,1,P2 | P4 | P1
+intfloat/multilingual-e5-small,amazon_en,A08_en,A08,A,P2,1,1,1,1,1,1,1,1,1,P2 | P3 | P1
+intfloat/multilingual-e5-small,amazon_en,A09_en,A09,A,P3,1,1,1,1,1,1,1,1,1,P3 | P2 | P5
+intfloat/multilingual-e5-small,amazon_en,A10_en,A10,A,P3,1,1,1,1,1,1,1,1,1,P3 | P5 | P2
+intfloat/multilingual-e5-small,amazon_en,A11_en,A11,A,P4,1,1,1,1,1,1,1,1,1,P4 | P1 | P2
+intfloat/multilingual-e5-small,amazon_en,A12_en,A12,A,P5,1,1,1,1,1,1,1,1,1,P5 | P2 | P1
+intfloat/multilingual-e5-small,amazon_en,A13_en,A13,A,P5,1,1,1,1,1,1,1,1,1,P5 | D204 | D99
+intfloat/multilingual-e5-small,amazon_en,A14_en,A14,A,P5,1,1,1,1,1,1,1,1,1,P5 | P4 | P1
+intfloat/multilingual-e5-small,amazon_en,A15_en,A15,A,P5,1,1,1,1,1,1,1,1,1,P5 | D189 | D104
+intfloat/multilingual-e5-small,amazon_en,B01_en,B01,B,P1,1,1,1,1,1,1,1,1,1,P1 | P2 | P5
+intfloat/multilingual-e5-small,amazon_en,B02_en,B02,B,P1 | P5,1,0,1,1,1,1,1,1,1,P5 | P1 | P2
+intfloat/multilingual-e5-small,amazon_en,B03_en,B03,B,P5,1,1,1,1,1,1,1,1,1,P5 | P4 | P3
+intfloat/multilingual-e5-small,amazon_en,B04_en,B04,B,P2 | P3,1,0,1,1,1,1,1,1,1,P3 | P2 | P1
+intfloat/multilingual-e5-small,amazon_en,D01_en,D01,D,P3,0,0,1,1,1,1,1,1,2,P2 | P3 | P1
+intfloat/multilingual-e5-small,amazon_en,D02_en,D02,D,P2,1,1,1,1,1,1,1,1,1,P2 | P3 | D66
+intfloat/multilingual-e5-small,amazon_en,D03_en,D03,D,P4 | P5,1,0,1,1,1,1,1,1,1,P4 | P5 | P2
+intfloat/multilingual-e5-small,amazon_tr,A01_tr,A01,A,P1,1,1,1,1,1,1,1,1,1,P1 | P2 | P5
+intfloat/multilingual-e5-small,amazon_tr,A02_tr,A02,A,P1,1,1,1,1,1,1,1,1,1,P1 | P2 | P5
+intfloat/multilingual-e5-small,amazon_tr,A03_tr,A03,A,P1,1,1,1,1,1,1,1,1,1,P1 | P2 | P5
+intfloat/multilingual-e5-small,amazon_tr,A04_tr,A04,A,P1,1,1,1,1,1,1,1,1,1,P1 | P2 | P5
+intfloat/multilingual-e5-small,amazon_tr,A05_tr,A05,A,P1,1,1,1,1,1,1,1,1,1,P1 | P2 | P3
+intfloat/multilingual-e5-small,amazon_tr,A06_tr,A06,A,P1,1,1,1,1,1,1,1,1,1,P1 | P5 | P2
+intfloat/multilingual-e5-small,amazon_tr,A07_tr,A07,A,P2,1,1,1,1,1,1,1,1,1,P2 | P1 | P5
+intfloat/multilingual-e5-small,amazon_tr,A08_tr,A08,A,P2,1,1,1,1,1,1,1,1,1,P2 | P3 | P1
+intfloat/multilingual-e5-small,amazon_tr,A09_tr,A09,A,P3,1,1,1,1,1,1,1,1,1,P3 | P2 | P5
+intfloat/multilingual-e5-small,amazon_tr,A10_tr,A10,A,P3,1,1,1,1,1,1,1,1,1,P3 | P5 | P2
+intfloat/multilingual-e5-small,amazon_tr,A11_tr,A11,A,P4,1,1,1,1,1,1,1,1,1,P4 | P5 | P1
+intfloat/multilingual-e5-small,amazon_tr,A12_tr,A12,A,P5,1,1,1,1,1,1,1,1,1,P5 | P1 | P2
+intfloat/multilingual-e5-small,amazon_tr,A13_tr,A13,A,P5,1,1,1,1,1,1,1,1,1,P5 | D178 | D70
+intfloat/multilingual-e5-small,amazon_tr,A14_tr,A14,A,P5,0,0,1,1,1,1,1,1,2,P4 | P5 | P1
+intfloat/multilingual-e5-small,amazon_tr,A15_tr,A15,A,P5,0,0,0,0,0,0,1,1,7,D178 | D209 | D114
+intfloat/multilingual-e5-small,amazon_tr,B01_tr,B01,B,P1,1,1,1,1,1,1,1,1,1,P1 | P2 | P5
+intfloat/multilingual-e5-small,amazon_tr,B02_tr,B02,B,P1 | P5,1,0,1,1,1,1,1,1,1,P5 | P1 | P2
+intfloat/multilingual-e5-small,amazon_tr,B03_tr,B03,B,P5,1,1,1,1,1,1,1,1,1,P5 | P4 | P3
+intfloat/multilingual-e5-small,amazon_tr,B04_tr,B04,B,P2 | P3,1,0,1,1,1,1,1,1,1,P3 | P2 | P4
+intfloat/multilingual-e5-small,amazon_tr,D01_tr,D01,D,P3,0,0,1,1,1,1,1,1,2,P2 | P3 | P1
+intfloat/multilingual-e5-small,amazon_tr,D02_tr,D02,D,P2,1,1,1,1,1,1,1,1,1,P2 | P3 | P1
+intfloat/multilingual-e5-small,amazon_tr,D03_tr,D03,D,P4 | P5,1,0,1,1,1,1,1,1,1,P4 | P5 | P1
+intfloat/multilingual-e5-large,voyager,1,,A,Playback,1,1,1,1,1,1,1,1,1,Playback | Manufacturing | Contents
+intfloat/multilingual-e5-large,voyager,2,,A,Manufacturing,1,1,1,1,1,1,1,1,1,Manufacturing | Playback | Manufacturing
+intfloat/multilingual-e5-large,voyager,3,,A,Contents,1,1,1,1,1,1,1,1,1,Contents | Playback | Contents
+intfloat/multilingual-e5-large,voyager,4,,A,Contents,1,1,1,1,1,1,1,1,1,Contents | Introduction | Publications
+intfloat/multilingual-e5-large,voyager,5,,A,Contents,0,0,0,0,0,0,1,1,9,Contents | Contents | Background
+intfloat/multilingual-e5-large,voyager,6,,A,Background,1,1,1,1,1,1,1,1,1,Background | Contents | Background
+intfloat/multilingual-e5-large,voyager,7,,A,Manufacturing,1,1,1,1,1,1,1,1,1,Manufacturing | Contents | Publications
+intfloat/multilingual-e5-large,voyager,8,,A,Publications,1,1,1,1,1,1,1,1,1,Publications | Publications | Contents
+intfloat/multilingual-e5-large,voyager,9,,A,Manufacturing,1,1,1,1,1,1,1,1,1,Manufacturing | Playback | Manufacturing
+intfloat/multilingual-e5-large,voyager,10,,B,Background|Contents|Playback,0,0,1,0,1,0,1,1,2,Background | Background | Contents
+intfloat/multilingual-e5-large,voyager,11,,B,Contents,1,0,1,1,1,1,1,1,1,Contents | Contents | Contents
+intfloat/multilingual-e5-large,voyager,14,,D,Introduction|Journey,1,0,1,1,1,1,1,1,1,Introduction | Journey | Journey
+intfloat/multilingual-e5-large,voyager,15,,D,Contents,1,0,1,1,1,1,1,1,1,Contents | Contents | Contents
+intfloat/multilingual-e5-large,amazon_en,A01_en,A01,A,P1,1,1,1,1,1,1,1,1,1,P1 | P2 | P4
+intfloat/multilingual-e5-large,amazon_en,A02_en,A02,A,P1,1,1,1,1,1,1,1,1,1,P1 | P5 | P2
+intfloat/multilingual-e5-large,amazon_en,A03_en,A03,A,P1,1,1,1,1,1,1,1,1,1,P1 | P2 | P5
+intfloat/multilingual-e5-large,amazon_en,A04_en,A04,A,P1,1,1,1,1,1,1,1,1,1,P1 | P2 | P4
+intfloat/multilingual-e5-large,amazon_en,A05_en,A05,A,P1,1,1,1,1,1,1,1,1,1,P1 | P2 | P4
+intfloat/multilingual-e5-large,amazon_en,A06_en,A06,A,P1,1,1,1,1,1,1,1,1,1,P1 | P4 | P2
+intfloat/multilingual-e5-large,amazon_en,A07_en,A07,A,P2,1,1,1,1,1,1,1,1,1,P2 | P1 | P3
+intfloat/multilingual-e5-large,amazon_en,A08_en,A08,A,P2,1,1,1,1,1,1,1,1,1,P2 | P3 | P1
+intfloat/multilingual-e5-large,amazon_en,A09_en,A09,A,P3,1,1,1,1,1,1,1,1,1,P3 | P5 | P2
+intfloat/multilingual-e5-large,amazon_en,A10_en,A10,A,P3,1,1,1,1,1,1,1,1,1,P3 | P5 | P2
+intfloat/multilingual-e5-large,amazon_en,A11_en,A11,A,P4,1,1,1,1,1,1,1,1,1,P4 | P1 | P2
+intfloat/multilingual-e5-large,amazon_en,A12_en,A12,A,P5,1,1,1,1,1,1,1,1,1,P5 | P1 | P2
+intfloat/multilingual-e5-large,amazon_en,A13_en,A13,A,P5,1,1,1,1,1,1,1,1,1,P5 | D98 | D68
+intfloat/multilingual-e5-large,amazon_en,A14_en,A14,A,P5,1,1,1,1,1,1,1,1,1,P5 | P4 | P1
+intfloat/multilingual-e5-large,amazon_en,A15_en,A15,A,P5,1,1,1,1,1,1,1,1,1,P5 | D189 | D176
+intfloat/multilingual-e5-large,amazon_en,B01_en,B01,B,P1,1,1,1,1,1,1,1,1,1,P1 | P2 | P5
+intfloat/multilingual-e5-large,amazon_en,B02_en,B02,B,P1 | P5,1,0,1,1,1,1,1,1,1,P5 | P1 | P2
+intfloat/multilingual-e5-large,amazon_en,B03_en,B03,B,P5,1,1,1,1,1,1,1,1,1,P5 | P3 | P4
+intfloat/multilingual-e5-large,amazon_en,B04_en,B04,B,P2 | P3,1,0,1,1,1,1,1,1,1,P3 | P2 | P4
+intfloat/multilingual-e5-large,amazon_en,D01_en,D01,D,P3,1,1,1,1,1,1,1,1,1,P3 | P2 | P4
+intfloat/multilingual-e5-large,amazon_en,D02_en,D02,D,P2,1,1,1,1,1,1,1,1,1,P2 | P3 | P4
+intfloat/multilingual-e5-large,amazon_en,D03_en,D03,D,P4 | P5,1,0,1,1,1,1,1,1,1,P5 | P4 | P1
+intfloat/multilingual-e5-large,amazon_tr,A01_tr,A01,A,P1,1,1,1,1,1,1,1,1,1,P1 | P5 | P2
+intfloat/multilingual-e5-large,amazon_tr,A02_tr,A02,A,P1,1,1,1,1,1,1,1,1,1,P1 | P2 | P5
+intfloat/multilingual-e5-large,amazon_tr,A03_tr,A03,A,P1,1,1,1,1,1,1,1,1,1,P1 | P2 | P5
+intfloat/multilingual-e5-large,amazon_tr,A04_tr,A04,A,P1,1,1,1,1,1,1,1,1,1,P1 | P2 | P3
+intfloat/multilingual-e5-large,amazon_tr,A05_tr,A05,A,P1,1,1,1,1,1,1,1,1,1,P1 | P2 | P3
+intfloat/multilingual-e5-large,amazon_tr,A06_tr,A06,A,P1,1,1,1,1,1,1,1,1,1,P1 | P5 | P2
+intfloat/multilingual-e5-large,amazon_tr,A07_tr,A07,A,P2,1,1,1,1,1,1,1,1,1,P2 | P3 | P1
+intfloat/multilingual-e5-large,amazon_tr,A08_tr,A08,A,P2,1,1,1,1,1,1,1,1,1,P2 | P3 | P1
+intfloat/multilingual-e5-large,amazon_tr,A09_tr,A09,A,P3,1,1,1,1,1,1,1,1,1,P3 | P2 | P5
+intfloat/multilingual-e5-large,amazon_tr,A10_tr,A10,A,P3,1,1,1,1,1,1,1,1,1,P3 | P5 | P2
+intfloat/multilingual-e5-large,amazon_tr,A11_tr,A11,A,P4,1,1,1,1,1,1,1,1,1,P4 | P1 | P5
+intfloat/multilingual-e5-large,amazon_tr,A12_tr,A12,A,P5,1,1,1,1,1,1,1,1,1,P5 | P1 | P2
+intfloat/multilingual-e5-large,amazon_tr,A13_tr,A13,A,P5,1,1,1,1,1,1,1,1,1,P5 | D68 | D155
+intfloat/multilingual-e5-large,amazon_tr,A14_tr,A14,A,P5,1,1,1,1,1,1,1,1,1,P5 | P4 | P2
+intfloat/multilingual-e5-large,amazon_tr,A15_tr,A15,A,P5,1,1,1,1,1,1,1,1,1,P5 | D189 | D96
+intfloat/multilingual-e5-large,amazon_tr,B01_tr,B01,B,P1,1,1,1,1,1,1,1,1,1,P1 | P2 | P5
+intfloat/multilingual-e5-large,amazon_tr,B02_tr,B02,B,P1 | P5,1,0,1,1,1,1,1,1,1,P5 | P1 | P2
+intfloat/multilingual-e5-large,amazon_tr,B03_tr,B03,B,P5,1,1,1,1,1,1,1,1,1,P5 | P4 | P3
+intfloat/multilingual-e5-large,amazon_tr,B04_tr,B04,B,P2 | P3,1,0,1,1,1,1,1,1,1,P3 | P2 | P4
+intfloat/multilingual-e5-large,amazon_tr,D01_tr,D01,D,P3,1,1,1,1,1,1,1,1,1,P3 | P2 | P4
+intfloat/multilingual-e5-large,amazon_tr,D02_tr,D02,D,P2,1,1,1,1,1,1,1,1,1,P2 | P3 | P1
+intfloat/multilingual-e5-large,amazon_tr,D03_tr,D03,D,P4 | P5,1,0,1,1,1,1,1,1,1,P4 | P5 | P2
+BAAI/bge-m3,voyager,1,,A,Playback,1,1,1,1,1,1,1,1,1,Playback | Manufacturing | Manufacturing
+BAAI/bge-m3,voyager,2,,A,Manufacturing,1,1,1,1,1,1,1,1,1,Manufacturing | Playback | Manufacturing
+BAAI/bge-m3,voyager,3,,A,Contents,0,0,1,1,1,1,1,1,2,Playback | Contents | Playback
+BAAI/bge-m3,voyager,4,,A,Contents,1,1,1,1,1,1,1,1,1,Contents | Publications | Contents
+BAAI/bge-m3,voyager,5,,A,Contents,0,0,1,1,1,1,1,1,3,Contents | Contents | Contents
+BAAI/bge-m3,voyager,6,,A,Background,1,1,1,1,1,1,1,1,1,Background | Contents | Contents
+BAAI/bge-m3,voyager,7,,A,Manufacturing,1,1,1,1,1,1,1,1,1,Manufacturing | Contents | Publications
+BAAI/bge-m3,voyager,8,,A,Publications,1,1,1,1,1,1,1,1,1,Publications | Publications | Contents
+BAAI/bge-m3,voyager,9,,A,Manufacturing,1,1,1,1,1,1,1,1,1,Manufacturing | Playback | Contents
+BAAI/bge-m3,voyager,10,,B,Background|Contents|Playback,1,0,1,0,1,0,1,1,1,Contents | Background | Contents
+BAAI/bge-m3,voyager,11,,B,Contents,1,0,1,1,1,1,1,1,1,Contents | Contents | Contents
+BAAI/bge-m3,voyager,14,,D,Introduction|Journey,1,0,1,1,1,1,1,1,1,Journey | Introduction | Journey
+BAAI/bge-m3,voyager,15,,D,Contents,1,0,1,1,1,1,1,1,1,Contents | Contents | Contents
+BAAI/bge-m3,amazon_en,A01_en,A01,A,P1,1,1,1,1,1,1,1,1,1,P1 | P2 | P5
+BAAI/bge-m3,amazon_en,A02_en,A02,A,P1,1,1,1,1,1,1,1,1,1,P1 | P2 | P5
+BAAI/bge-m3,amazon_en,A03_en,A03,A,P1,1,1,1,1,1,1,1,1,1,P1 | P2 | P5
+BAAI/bge-m3,amazon_en,A04_en,A04,A,P1,1,1,1,1,1,1,1,1,1,P1 | P2 | P5
+BAAI/bge-m3,amazon_en,A05_en,A05,A,P1,1,1,1,1,1,1,1,1,1,P1 | P2 | P3
+BAAI/bge-m3,amazon_en,A06_en,A06,A,P1,1,1,1,1,1,1,1,1,1,P1 | P2 | P5
+BAAI/bge-m3,amazon_en,A07_en,A07,A,P2,1,1,1,1,1,1,1,1,1,P2 | P1 | P5
+BAAI/bge-m3,amazon_en,A08_en,A08,A,P2,1,1,1,1,1,1,1,1,1,P2 | P1 | P3
+BAAI/bge-m3,amazon_en,A09_en,A09,A,P3,1,1,1,1,1,1,1,1,1,P3 | P5 | P2
+BAAI/bge-m3,amazon_en,A10_en,A10,A,P3,1,1,1,1,1,1,1,1,1,P3 | P5 | P2
+BAAI/bge-m3,amazon_en,A11_en,A11,A,P4,1,1,1,1,1,1,1,1,1,P4 | P1 | P2
+BAAI/bge-m3,amazon_en,A12_en,A12,A,P5,1,1,1,1,1,1,1,1,1,P5 | P1 | P2
+BAAI/bge-m3,amazon_en,A13_en,A13,A,P5,1,1,1,1,1,1,1,1,1,P5 | D1 | D203
+BAAI/bge-m3,amazon_en,A14_en,A14,A,P5,1,1,1,1,1,1,1,1,1,P5 | P4 | P1
+BAAI/bge-m3,amazon_en,A15_en,A15,A,P5,0,0,1,1,1,1,1,1,3,D96 | D189 | P5
+BAAI/bge-m3,amazon_en,B01_en,B01,B,P1,1,1,1,1,1,1,1,1,1,P1 | P2 | P4
+BAAI/bge-m3,amazon_en,B02_en,B02,B,P1 | P5,1,0,1,1,1,1,1,1,1,P5 | P1 | P2
+BAAI/bge-m3,amazon_en,B03_en,B03,B,P5,1,1,1,1,1,1,1,1,1,P5 | P3 | P4
+BAAI/bge-m3,amazon_en,B04_en,B04,B,P2 | P3,1,0,1,1,1,1,1,1,1,P3 | P2 | P1
+BAAI/bge-m3,amazon_en,D01_en,D01,D,P3,1,1,1,1,1,1,1,1,1,P3 | P2 | P1
+BAAI/bge-m3,amazon_en,D02_en,D02,D,P2,1,1,1,1,1,1,1,1,1,P2 | P3 | P1
+BAAI/bge-m3,amazon_en,D03_en,D03,D,P4 | P5,1,0,1,1,1,1,1,1,1,P4 | P5 | P1
+BAAI/bge-m3,amazon_tr,A01_tr,A01,A,P1,1,1,1,1,1,1,1,1,1,P1 | P5 | P2
+BAAI/bge-m3,amazon_tr,A02_tr,A02,A,P1,1,1,1,1,1,1,1,1,1,P1 | P5 | P2
+BAAI/bge-m3,amazon_tr,A03_tr,A03,A,P1,1,1,1,1,1,1,1,1,1,P1 | P5 | P2
+BAAI/bge-m3,amazon_tr,A04_tr,A04,A,P1,1,1,1,1,1,1,1,1,1,P1 | P2 | P5
+BAAI/bge-m3,amazon_tr,A05_tr,A05,A,P1,1,1,1,1,1,1,1,1,1,P1 | P2 | P3
+BAAI/bge-m3,amazon_tr,A06_tr,A06,A,P1,1,1,1,1,1,1,1,1,1,P1 | P5 | P2
+BAAI/bge-m3,amazon_tr,A07_tr,A07,A,P2,1,1,1,1,1,1,1,1,1,P2 | P1 | P3
+BAAI/bge-m3,amazon_tr,A08_tr,A08,A,P2,1,1,1,1,1,1,1,1,1,P2 | P3 | P1
+BAAI/bge-m3,amazon_tr,A09_tr,A09,A,P3,1,1,1,1,1,1,1,1,1,P3 | P5 | P2
+BAAI/bge-m3,amazon_tr,A10_tr,A10,A,P3,1,1,1,1,1,1,1,1,1,P3 | P5 | P2
+BAAI/bge-m3,amazon_tr,A11_tr,A11,A,P4,1,1,1,1,1,1,1,1,1,P4 | P1 | P2
+BAAI/bge-m3,amazon_tr,A12_tr,A12,A,P5,1,1,1,1,1,1,1,1,1,P5 | P1 | P2
+BAAI/bge-m3,amazon_tr,A13_tr,A13,A,P5,1,1,1,1,1,1,1,1,1,P5 | D1 | P2
+BAAI/bge-m3,amazon_tr,A14_tr,A14,A,P5,0,0,1,1,1,1,1,1,2,P4 | P5 | P3
+BAAI/bge-m3,amazon_tr,A15_tr,A15,A,P5,0,0,0,0,0,0,1,1,10,D189 | D105 | D96
+BAAI/bge-m3,amazon_tr,B01_tr,B01,B,P1,1,1,1,1,1,1,1,1,1,P1 | P2 | P5
+BAAI/bge-m3,amazon_tr,B02_tr,B02,B,P1 | P5,1,0,1,1,1,1,1,1,1,P5 | P1 | P2
+BAAI/bge-m3,amazon_tr,B03_tr,B03,B,P5,1,1,1,1,1,1,1,1,1,P5 | P3 | P4
+BAAI/bge-m3,amazon_tr,B04_tr,B04,B,P2 | P3,1,0,1,1,1,1,1,1,1,P3 | P2 | P4
+BAAI/bge-m3,amazon_tr,D01_tr,D01,D,P3,1,1,1,1,1,1,1,1,1,P3 | P2 | P1
+BAAI/bge-m3,amazon_tr,D02_tr,D02,D,P2,1,1,1,1,1,1,1,1,1,P2 | P3 | P1
+BAAI/bge-m3,amazon_tr,D03_tr,D03,D,P4 | P5,1,0,1,1,1,1,1,1,1,P4 | P2 | P5
