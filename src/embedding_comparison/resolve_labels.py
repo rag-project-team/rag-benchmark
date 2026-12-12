@@ -1,7 +1,7 @@
 """
 Embedding comparison (Amazon TR/EN): resolve the two annotators' labels for
-the answers that changed with multilingual-e5-large, then build the full
-50-row comparison e5-small vs e5-large.
+the answers that changed with another embedding model (e5-large, bge-m3),
+then build the full 50-row comparison e5-small vs that model.
 
 Steps
 1) Agreement (raw + Cohen's kappa, overall / en / tr) between
@@ -13,18 +13,22 @@ Steps
 3) Full comparison over all 50 answers (25 pairs x en/tr):
    - e5-small label = final label of the original run
      (results/amazon_tr_vs_en/labels/labels_final.csv)
-   - e5-large label = final label from step 2 if the answer changed,
-     otherwise the e5-small label carries over (same answer text -> same label)
+   - new label = final label from step 2 if the answer changed; if the
+     changed text is identical to an answer already labeled for another
+     model, that model's final label is reused; if the answer did not
+     change, the e5-small label carries over (same answer text -> same label)
 
 Labels are stripped of surrounding spaces ("partial " -> "partial").
 
 Usage (from the repo root):
-    python src/embedding_comparison/resolve_labels.py
+    python src/embedding_comparison/resolve_labels.py                  # e5-large
+    python src/embedding_comparison/resolve_labels.py --model bge-m3
 Output (results/embedding_comparison/):
-    labels_e5-large/agreement.csv
-    labels_e5-large/labels_final.csv
-    labels_compare_e5-small_vs_e5-large.csv
+    labels_<model>/agreement.csv
+    labels_<model>/labels_final.csv
+    labels_compare_e5-small_vs_<model>.csv
 """
+import argparse
 import csv
 import sys
 from pathlib import Path
@@ -32,26 +36,17 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from resolve_labels import cohen_kappa  # noqa: E402  (Voyager script, same kappa)
 
-MODEL = "e5-large"
 ROOT = Path("results/embedding_comparison")
-LABEL_DIR = ROOT / f"labels_{MODEL}"
-FILE_A = LABEL_DIR / "labels_elif.csv"
-FILE_B = LABEL_DIR / "labels_ekin.csv"
-OUT_AGREEMENT = LABEL_DIR / "agreement.csv"
-OUT_FINAL = LABEL_DIR / "labels_final.csv"
-OUT_COMPARE = ROOT / f"labels_compare_e5-small_vs_{MODEL}.csv"
-
 OLD_FINAL = Path("results/amazon_tr_vs_en/labels/labels_final.csv")
 OLD_ANSWERS = Path("results/amazon_tr_vs_en")
-NEW_ANSWERS = ROOT / f"rag_answers_{MODEL}"
 
 NAME_A, NAME_B = "elif", "ekin"
 LABEL_COLUMNS = ["correctness", "hallucination"]
 LANGS = ["en", "tr"]
 CORRECTNESS = ["correct", "partial", "incorrect", "abstain"]
 
-# Team decisions (2026-12-12), consistent with the 2026-11-27 Amazon decisions.
-RESOLUTIONS = {
+# Team decisions per model, consistent with the 2026-11-27 Amazon decisions.
+RESOLUTIONS = {"e5-large": {   # 2026-12-12
     ("B04", "en"): {
         "correctness": "correct",
         "hallucination": "yes",
@@ -69,7 +64,8 @@ RESOLUTIONS = {
                 "perception that it brought an advantage (same as the e5-small "
                 "answer's final label).",
     },
-}
+}, "bge-m3": {
+}}
 
 
 def read_csv(path):
@@ -112,7 +108,29 @@ def agreement(a, b, keys):
     return out
 
 
+def other_final_labels(model):
+    """(pair_id, lang, answer text) -> final row, from other models' labels_final.csv."""
+    out = {}
+    for path in ROOT.glob("labels_*/labels_final.csv"):
+        if path.parent.name == f"labels_{model}":
+            continue
+        for r in read_csv(path):
+            out[(r["id"], r["system"], r["answer"])] = r
+    return out
+
+
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", default="e5-large")
+    MODEL = ap.parse_args().model
+    label_dir = ROOT / f"labels_{MODEL}"
+    FILE_A, FILE_B = label_dir / "labels_elif.csv", label_dir / "labels_ekin.csv"
+    OUT_AGREEMENT = label_dir / "agreement.csv"
+    OUT_FINAL = label_dir / "labels_final.csv"
+    OUT_COMPARE = ROOT / f"labels_compare_e5-small_vs_{MODEL}.csv"
+    NEW_ANSWERS = ROOT / f"rag_answers_{MODEL}"
+    resolutions = RESOLUTIONS.get(MODEL, {})
+
     a, b = read_labels(FILE_A), read_labels(FILE_B)
     if set(a) != set(b):
         raise SystemExit(f"Row mismatch between files: {sorted(set(a) ^ set(b))}")
@@ -128,7 +146,7 @@ def main():
 
     # 2) Final labels for the changed answers
     disagree = [k for k in keys if any(a[k][c] != b[k][c] for c in LABEL_COLUMNS)]
-    unresolved = [k for k in disagree if k not in RESOLUTIONS]
+    unresolved = [k for k in disagree if k not in resolutions]
     print(f"\nDisagreements: {len(disagree)} {disagree}")
     if unresolved:
         for k in unresolved:
@@ -147,7 +165,7 @@ def main():
             row[f"{c}_{NAME_B}"] = rb[c]
         row[f"comment_{NAME_A}"] = ra.get("comment", "").strip()
         row[f"comment_{NAME_B}"] = rb.get("comment", "").strip()
-        dec = RESOLUTIONS.get(k)
+        dec = resolutions.get(k)
         for c in LABEL_COLUMNS:
             row[f"{c}_final"] = dec[c] if dec else ra[c]
         row["resolution_note"] = dec["note"] if dec else ""
@@ -164,15 +182,23 @@ def main():
             for r in read_csv(folder / f"rag_answers_{lang}.csv"):
                 answers[(tag, r["pair_id"], lang)] = r
 
+    others = other_final_labels(MODEL)
     compare = []
     for (pid, lang), o in old.items():
-        changed = answers[("old", pid, lang)]["answer_rag"] != answers[("new", pid, lang)]["answer_rag"]
-        if changed and (pid, lang) not in final:
-            raise SystemExit(f"{pid}-{lang} changed but has no new label")
-        n = final[(pid, lang)] if changed else None
+        new_text = answers[("new", pid, lang)]["answer_rag"]
+        changed = answers[("old", pid, lang)]["answer_rag"] != new_text
+        n, source = None, "e5-small (answer unchanged)"
+        if changed:
+            if (pid, lang) in final:
+                n, source = final[(pid, lang)], f"labeled for {MODEL}"
+            elif (pid, lang, new_text) in others:
+                n, source = others[(pid, lang, new_text)], "reused (same text labeled for another model)"
+            else:
+                raise SystemExit(f"{pid}-{lang} changed but has no new label")
         compare.append({
             "id": pid, "type": o["type"], "system": lang,
             "answer_changed": int(changed),
+            "label_source": source,
             "retrieved_e5-small": answers[("old", pid, lang)]["retrieved_sections"],
             f"retrieved_{MODEL}": answers[("new", pid, lang)]["retrieved_sections"],
             "correctness_e5-small": o["correctness_final"].strip(),

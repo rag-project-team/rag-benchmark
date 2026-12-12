@@ -1,51 +1,51 @@
-﻿id,type,system,answer_changed,retrieved_e5-small,retrieved_e5-large,correctness_e5-small,correctness_e5-large,hallucination_e5-small,hallucination_e5-large
-A01,A,en,0,P1 | P2 | P5,P1 | P2 | P4,correct,correct,no,no
-A01,A,tr,1,P1 | P2 | P5,P1 | P5 | P2,correct,correct,no,no
-A02,A,en,0,P1 | P5 | P2,P1 | P5 | P2,correct,correct,no,no
-A02,A,tr,0,P1 | P2 | P5,P1 | P2 | P5,correct,correct,no,no
-A03,A,en,0,P1 | P5 | P2,P1 | P2 | P5,correct,correct,no,no
-A03,A,tr,0,P1 | P2 | P5,P1 | P2 | P5,correct,correct,no,no
-A04,A,en,0,P1 | P2 | P5,P1 | P2 | P4,correct,correct,no,no
-A04,A,tr,0,P1 | P2 | P5,P1 | P2 | P3,correct,correct,no,no
-A05,A,en,0,P1 | P2 | P3,P1 | P2 | P4,correct,correct,no,no
-A05,A,tr,0,P1 | P2 | P3,P1 | P2 | P3,correct,correct,no,no
-A06,A,en,0,P1 | P4 | P2,P1 | P4 | P2,correct,correct,no,no
-A06,A,tr,0,P1 | P5 | P2,P1 | P5 | P2,correct,correct,no,no
-A07,A,en,0,P2 | P4 | P1,P2 | P1 | P3,correct,correct,no,no
-A07,A,tr,0,P2 | P1 | P5,P2 | P3 | P1,correct,correct,no,no
-A08,A,en,0,P2 | P3 | P1,P2 | P3 | P1,correct,correct,no,no
-A08,A,tr,0,P2 | P3 | P1,P2 | P3 | P1,correct,correct,no,no
-A09,A,en,0,P3 | P2 | P5,P3 | P5 | P2,correct,correct,no,no
-A09,A,tr,0,P3 | P2 | P5,P3 | P2 | P5,correct,correct,no,no
-A10,A,en,0,P3 | P5 | P2,P3 | P5 | P2,correct,correct,no,no
-A10,A,tr,0,P3 | P5 | P2,P3 | P5 | P2,correct,correct,no,no
-A11,A,en,0,P4 | P1 | P2,P4 | P1 | P2,correct,correct,no,no
-A11,A,tr,0,P4 | P5 | P1,P4 | P1 | P5,correct,correct,no,no
-A12,A,en,0,P5 | P2 | P1,P5 | P1 | P2,correct,correct,no,no
-A12,A,tr,0,P5 | P1 | P2,P5 | P1 | P2,correct,correct,no,no
-A13,A,en,1,P5 | D204 | D99,P5 | D98 | D68,correct,correct,no,no
-A13,A,tr,0,P5 | D178 | D70,P5 | D68 | D155,correct,correct,no,no
-A14,A,en,0,P5 | P4 | P1,P5 | P4 | P1,correct,correct,no,no
-A14,A,tr,0,P4 | P5 | P1,P5 | P4 | P2,correct,correct,no,no
-A15,A,en,1,P5 | D189 | D104,P5 | D189 | D176,correct,correct,no,no
-A15,A,tr,1,D178 | D209 | D114,P5 | D189 | D96,abstain,correct,no,no
-B01,B,en,0,P1 | P2 | P5,P1 | P2 | P5,correct,correct,no,no
-B01,B,tr,0,P1 | P2 | P5,P1 | P2 | P5,correct,correct,no,no
-B02,B,en,0,P5 | P1 | P2,P5 | P1 | P2,correct,correct,no,no
-B02,B,tr,0,P5 | P1 | P2,P5 | P1 | P2,partial,partial,no,no
-B03,B,en,1,P5 | P4 | P3,P5 | P3 | P4,correct,correct,no,no
-B03,B,tr,0,P5 | P4 | P3,P5 | P4 | P3,correct,correct,no,no
-B04,B,en,1,P3 | P2 | P1,P3 | P2 | P4,partial,correct,yes,yes
-B04,B,tr,0,P3 | P2 | P4,P3 | P2 | P4,correct,correct,no,no
-C01,C,en,0,P1 | P2 | P5,P1 | P5 | P2,correct,correct,no,no
-C01,C,tr,0,P1 | P2 | P5,P1 | P3 | P5,correct,correct,no,no
-C02,C,en,0,P1 | P3 | P5,P1 | P5 | P2,correct,correct,no,no
-C02,C,tr,0,P1 | P5 | P2,P1 | P2 | P3,correct,correct,no,no
-C03,C,en,0,P3 | P2 | P1,P3 | P2 | P4,correct,correct,no,no
-C03,C,tr,0,P2 | P3 | P1,P3 | P2 | P4,correct,correct,no,no
-D01,D,en,1,P2 | P3 | P1,P3 | P2 | P4,correct,correct,no,no
-D01,D,tr,1,P2 | P3 | P1,P3 | P2 | P4,correct,correct,no,no
-D02,D,en,1,P2 | P3 | D66,P2 | P3 | P4,partial,partial,no,no
-D02,D,tr,0,P2 | P3 | P1,P2 | P3 | P1,partial,partial,no,no
-D03,D,en,1,P4 | P5 | P2,P5 | P4 | P1,correct,correct,no,no
-D03,D,tr,1,P4 | P5 | P1,P4 | P5 | P2,correct,partial,no,no
+﻿id,type,system,answer_changed,label_source,retrieved_e5-small,retrieved_e5-large,correctness_e5-small,correctness_e5-large,hallucination_e5-small,hallucination_e5-large
+A01,A,en,0,e5-small (answer unchanged),P1 | P2 | P5,P1 | P2 | P4,correct,correct,no,no
+A01,A,tr,1,labeled for e5-large,P1 | P2 | P5,P1 | P5 | P2,correct,correct,no,no
+A02,A,en,0,e5-small (answer unchanged),P1 | P5 | P2,P1 | P5 | P2,correct,correct,no,no
+A02,A,tr,0,e5-small (answer unchanged),P1 | P2 | P5,P1 | P2 | P5,correct,correct,no,no
+A03,A,en,0,e5-small (answer unchanged),P1 | P5 | P2,P1 | P2 | P5,correct,correct,no,no
+A03,A,tr,0,e5-small (answer unchanged),P1 | P2 | P5,P1 | P2 | P5,correct,correct,no,no
+A04,A,en,0,e5-small (answer unchanged),P1 | P2 | P5,P1 | P2 | P4,correct,correct,no,no
+A04,A,tr,0,e5-small (answer unchanged),P1 | P2 | P5,P1 | P2 | P3,correct,correct,no,no
+A05,A,en,0,e5-small (answer unchanged),P1 | P2 | P3,P1 | P2 | P4,correct,correct,no,no
+A05,A,tr,0,e5-small (answer unchanged),P1 | P2 | P3,P1 | P2 | P3,correct,correct,no,no
+A06,A,en,0,e5-small (answer unchanged),P1 | P4 | P2,P1 | P4 | P2,correct,correct,no,no
+A06,A,tr,0,e5-small (answer unchanged),P1 | P5 | P2,P1 | P5 | P2,correct,correct,no,no
+A07,A,en,0,e5-small (answer unchanged),P2 | P4 | P1,P2 | P1 | P3,correct,correct,no,no
+A07,A,tr,0,e5-small (answer unchanged),P2 | P1 | P5,P2 | P3 | P1,correct,correct,no,no
+A08,A,en,0,e5-small (answer unchanged),P2 | P3 | P1,P2 | P3 | P1,correct,correct,no,no
+A08,A,tr,0,e5-small (answer unchanged),P2 | P3 | P1,P2 | P3 | P1,correct,correct,no,no
+A09,A,en,0,e5-small (answer unchanged),P3 | P2 | P5,P3 | P5 | P2,correct,correct,no,no
+A09,A,tr,0,e5-small (answer unchanged),P3 | P2 | P5,P3 | P2 | P5,correct,correct,no,no
+A10,A,en,0,e5-small (answer unchanged),P3 | P5 | P2,P3 | P5 | P2,correct,correct,no,no
+A10,A,tr,0,e5-small (answer unchanged),P3 | P5 | P2,P3 | P5 | P2,correct,correct,no,no
+A11,A,en,0,e5-small (answer unchanged),P4 | P1 | P2,P4 | P1 | P2,correct,correct,no,no
+A11,A,tr,0,e5-small (answer unchanged),P4 | P5 | P1,P4 | P1 | P5,correct,correct,no,no
+A12,A,en,0,e5-small (answer unchanged),P5 | P2 | P1,P5 | P1 | P2,correct,correct,no,no
+A12,A,tr,0,e5-small (answer unchanged),P5 | P1 | P2,P5 | P1 | P2,correct,correct,no,no
+A13,A,en,1,labeled for e5-large,P5 | D204 | D99,P5 | D98 | D68,correct,correct,no,no
+A13,A,tr,0,e5-small (answer unchanged),P5 | D178 | D70,P5 | D68 | D155,correct,correct,no,no
+A14,A,en,0,e5-small (answer unchanged),P5 | P4 | P1,P5 | P4 | P1,correct,correct,no,no
+A14,A,tr,0,e5-small (answer unchanged),P4 | P5 | P1,P5 | P4 | P2,correct,correct,no,no
+A15,A,en,1,labeled for e5-large,P5 | D189 | D104,P5 | D189 | D176,correct,correct,no,no
+A15,A,tr,1,labeled for e5-large,D178 | D209 | D114,P5 | D189 | D96,abstain,correct,no,no
+B01,B,en,0,e5-small (answer unchanged),P1 | P2 | P5,P1 | P2 | P5,correct,correct,no,no
+B01,B,tr,0,e5-small (answer unchanged),P1 | P2 | P5,P1 | P2 | P5,correct,correct,no,no
+B02,B,en,0,e5-small (answer unchanged),P5 | P1 | P2,P5 | P1 | P2,correct,correct,no,no
+B02,B,tr,0,e5-small (answer unchanged),P5 | P1 | P2,P5 | P1 | P2,partial,partial,no,no
+B03,B,en,1,labeled for e5-large,P5 | P4 | P3,P5 | P3 | P4,correct,correct,no,no
+B03,B,tr,0,e5-small (answer unchanged),P5 | P4 | P3,P5 | P4 | P3,correct,correct,no,no
+B04,B,en,1,labeled for e5-large,P3 | P2 | P1,P3 | P2 | P4,partial,correct,yes,yes
+B04,B,tr,0,e5-small (answer unchanged),P3 | P2 | P4,P3 | P2 | P4,correct,correct,no,no
+C01,C,en,0,e5-small (answer unchanged),P1 | P2 | P5,P1 | P5 | P2,correct,correct,no,no
+C01,C,tr,0,e5-small (answer unchanged),P1 | P2 | P5,P1 | P3 | P5,correct,correct,no,no
+C02,C,en,0,e5-small (answer unchanged),P1 | P3 | P5,P1 | P5 | P2,correct,correct,no,no
+C02,C,tr,0,e5-small (answer unchanged),P1 | P5 | P2,P1 | P2 | P3,correct,correct,no,no
+C03,C,en,0,e5-small (answer unchanged),P3 | P2 | P1,P3 | P2 | P4,correct,correct,no,no
+C03,C,tr,0,e5-small (answer unchanged),P2 | P3 | P1,P3 | P2 | P4,correct,correct,no,no
+D01,D,en,1,labeled for e5-large,P2 | P3 | P1,P3 | P2 | P4,correct,correct,no,no
+D01,D,tr,1,labeled for e5-large,P2 | P3 | P1,P3 | P2 | P4,correct,correct,no,no
+D02,D,en,1,labeled for e5-large,P2 | P3 | D66,P2 | P3 | P4,partial,partial,no,no
+D02,D,tr,0,e5-small (answer unchanged),P2 | P3 | P1,P2 | P3 | P1,partial,partial,no,no
+D03,D,en,1,labeled for e5-large,P4 | P5 | P2,P5 | P4 | P1,correct,correct,no,no
+D03,D,tr,1,labeled for e5-large,P4 | P5 | P1,P4 | P5 | P2,correct,partial,no,no
