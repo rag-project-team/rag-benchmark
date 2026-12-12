@@ -1,0 +1,25 @@
+﻿id,pair_id,language,type,metric,score,error,seconds,judge_model,ragas_version,timestamp
+A01_en,A01,en,A,faithfulness,1.0,,26.3,gemma-4-31b,0.4.3,2026-12-12T13:29:47+00:00
+A04_en,A04,en,A,faithfulness,1.0,,20.0,gemma-4-31b,0.4.3,2026-12-12T13:30:08+00:00
+A05_en,A05,en,A,faithfulness,1.0,,18.1,gemma-4-31b,0.4.3,2026-12-12T13:30:27+00:00
+A07_en,A07,en,A,faithfulness,1.0,,42.4,gemma-4-31b,0.4.3,2026-12-12T13:31:10+00:00
+A13_en,A13,en,A,faithfulness,1.0,,61.5,gemma-4-31b,0.4.3,2026-12-12T13:32:13+00:00
+A15_en,A15,en,A,faithfulness,1.0,,34.0,gemma-4-31b,0.4.3,2026-12-12T13:32:48+00:00
+B03_en,B03,en,B,faithfulness,1.0,,85.3,gemma-4-31b,0.4.3,2026-12-12T13:34:14+00:00
+B04_en,B04,en,B,faithfulness,0.7,,149.1,gemma-4-31b,0.4.3,2026-12-12T13:36:44+00:00
+C02_en,C02,en,C,faithfulness,nan,skipped: abstention (no claims to verify),0,gemma-4-31b,0.4.3,2026-12-12T13:36:45+00:00
+C03_en,C03,en,C,faithfulness,nan,skipped: abstention (no claims to verify),0,gemma-4-31b,0.4.3,2026-12-12T13:36:45+00:00
+D01_en,D01,en,D,faithfulness,0.6667,,50.2,gemma-4-31b,0.4.3,2026-12-12T13:37:35+00:00
+D02_en,D02,en,D,faithfulness,1.0,,35.7,gemma-4-31b,0.4.3,2026-12-12T13:38:12+00:00
+D03_en,D03,en,D,faithfulness,1.0,,59.6,gemma-4-31b,0.4.3,2026-12-12T13:39:13+00:00
+A01_tr,A01,tr,A,faithfulness,1.0,,17.2,gemma-4-31b,0.4.3,2026-12-12T13:39:31+00:00
+A04_tr,A04,tr,A,faithfulness,1.0,,17.4,gemma-4-31b,0.4.3,2026-12-12T13:39:49+00:00
+A07_tr,A07,tr,A,faithfulness,1.0,,18.8,gemma-4-31b,0.4.3,2026-12-12T13:40:09+00:00
+A13_tr,A13,tr,A,faithfulness,1.0,,24.1,gemma-4-31b,0.4.3,2026-12-12T13:40:34+00:00
+A14_tr,A14,tr,A,faithfulness,1.0,,25.4,gemma-4-31b,0.4.3,2026-12-12T13:41:01+00:00
+A15_tr,A15,tr,A,faithfulness,1.0,,21.4,gemma-4-31b,0.4.3,2026-12-12T13:41:23+00:00
+C01_tr,C01,tr,C,faithfulness,nan,skipped: abstention (no claims to verify),0,gemma-4-31b,0.4.3,2026-12-12T13:41:24+00:00
+C02_tr,C02,tr,C,faithfulness,nan,skipped: abstention (no claims to verify),0,gemma-4-31b,0.4.3,2026-12-12T13:41:24+00:00
+C03_tr,C03,tr,C,faithfulness,nan,skipped: abstention (no claims to verify),0,gemma-4-31b,0.4.3,2026-12-12T13:41:24+00:00
+D01_tr,D01,tr,D,faithfulness,1.0,,32.0,gemma-4-31b,0.4.3,2026-12-12T13:41:56+00:00
+D03_tr,D03,tr,D,faithfulness,1.0,,103.6,gemma-4-31b,0.4.3,2026-12-12T13:43:41+00:00
