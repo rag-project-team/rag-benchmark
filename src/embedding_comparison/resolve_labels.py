@@ -64,7 +64,22 @@ RESOLUTIONS = {"e5-large": {   # 2026-12-12
                 "perception that it brought an advantage (same as the e5-small "
                 "answer's final label).",
     },
-}, "bge-m3": {
+}, "bge-m3": {   # 2026-12-16
+    ("A09", "tr"): {
+        "correctness": "incorrect",
+        "hallucination": "yes",
+        "note": "Gives 19,018 km2 as the 2000-2005 rate; in the text that is the previous "
+                "five years' value (correct: 22,392 km2). The claim is not supported by "
+                "the document -> hallucination yes, same decision as the e5-small B04-en "
+                "answer with the same error (2026-11-27). Both annotators had labeled "
+                "hallucination no; changed by team decision for consistency.",
+    },
+    ("D02", "en"): {
+        "correctness": "correct",
+        "hallucination": "no",
+        "note": "D-type question: unlike the e5-small and e5-large answers, this one gives "
+                "both sides (the research finding and the popular perception it contradicts).",
+    },
 }}
 
 
@@ -83,6 +98,8 @@ def write_csv(path, rows):
 def read_labels(path):
     rows = {}
     for r in read_csv(path):
+        if not r["id"].strip():  # blank trailing row added by the spreadsheet editor
+            continue
         for c in LABEL_COLUMNS:
             r[c] = r[c].strip().lower()
         rows[(r["id"], r["system"])] = r
