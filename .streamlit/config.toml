@@ -1,0 +1,4 @@
+[server]
+# transformers modüllerini izlerken torchvision hatası veriyor; dosya izleyici kapalı.
+# Kodu değiştirince sayfayı yenilemek yerine streamlit run komutunu yeniden çalıştır.
+fileWatcherType = "none"
