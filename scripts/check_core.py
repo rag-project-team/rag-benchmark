@@ -11,6 +11,7 @@ Kullanım (repo kökünden):
 import sys
 from pathlib import Path
 
+import ollama
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -63,6 +64,10 @@ for doc_id, preset, path in RUNS:
     check(f"{doc_id} retrieval: {same}/{len(saved)} soru aynı parçalar", same == len(saved))
 
     if LLM:
+        # Modeli bellekten at: Ollama önceki veri setinin promptunu önbellekte tutarsa
+        # ilk sorunun token sayısı ve cevabı kayıtlıdan farklı çıkabiliyor.
+        # Kayıtlı sonuçlar her veri seti ayrı çalıştırılarak üretilmişti.
+        ollama.generate(model=config.llm, prompt="", keep_alive=0)
         rows = saved if LIMIT is None else saved.head(LIMIT)
         for _, row in rows.iterrows():
             r = answer_question(row["question"], doc_id, config)
