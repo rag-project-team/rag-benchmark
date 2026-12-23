@@ -25,5 +25,6 @@ with st.sidebar:
 
 pages = st.navigation([
     st.Page("pages/compare.py", title="Soru sor ve karşılaştır", default=True),
+    st.Page("pages/results.py", title="Deney sonuçları"),
 ])
 pages.run()
