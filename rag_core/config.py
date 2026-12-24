@@ -35,6 +35,29 @@ Rules:
 - Do not invent information.
 - Keep the answer concise.
 """,
+    # Arayüz için: cevap sorunun dilinde, özel adlar ve alıntılar belgede geçtiği gibi.
+    # Deneylerde kullanılmadı; deney sonuçlarını üretmek için yukarıdaki sürümler kullanılır.
+    "rag_ui_v1": """
+You are answering questions about the document given in the context.
+
+Rules:
+- Answer only using the context provided with the question.
+- Answer in the same language as the question.
+- Keep proper names, titles of songs, albums, books and other works, and direct quotes exactly as they appear in the context. Do not translate them. If it helps, add a short explanation in the language of the question in parentheses.
+- If the answer is not in the context, say in the language of the question that the document does not contain this information.
+- Do not guess.
+- Do not invent information.
+- Keep the answer concise.
+""",
+    "no_rag_ui_v1": """
+Rules:
+- Answer in the same language as the question.
+- Keep proper names, titles of songs, albums, books and other works, and direct quotes in their original form. Do not translate them.
+- If you do not know the answer, say so in the language of the question.
+- Do not guess.
+- Do not invent information.
+- Keep the answer concise.
+""",
     "no_rag_v1": """
 Rules:
 - If you do not know the answer, reply exactly: I don't know.
@@ -58,6 +81,9 @@ class RagConfig:
     temperature: float = 0.0
     num_predict: int = 256
     num_ctx: int = 4096
+    retrieval: str = "dense"       # dense | bm25 | hybrid (deneylerde: dense)
+    bm25_stem: int = 0             # 0 = tam kelime; 5 = kelimenin ilk 5 harfi (basit kök)
+    rrf_k: int = 60                # hybrid: RRF sabiti
     extra: dict = field(default_factory=dict)
 
     @property
