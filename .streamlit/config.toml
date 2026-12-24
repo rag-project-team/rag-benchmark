@@ -1,0 +1,16 @@
+[server]
+# transformers modüllerini izlerken torchvision hatası veriyor; dosya izleyici kapalı.
+# Kodu değiştirince sayfayı yenilemek yerine streamlit run komutunu yeniden çalıştır.
+fileWatcherType = "none"
+
+[theme]
+base = "light"
+primaryColor = "#4f46e5"
+backgroundColor = "#f7f7fb"
+secondaryBackgroundColor = "#eef0f7"
+textColor = "#1f2333"
+font = "sans serif"
+
+[client]
+# Sağ üstteki "Deploy" düğmesini ve geliştirici menüsünü gizler.
+toolbarMode = "minimal"
