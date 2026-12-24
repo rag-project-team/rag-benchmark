@@ -1,0 +1,10 @@
+model,dataset,n_chunks,n_questions,hit@1,full@1,hit@3,full@3,hit@5,full@5,hit@10,full@10,mrr,mean_first_rank,max_first_rank,encode_seconds
+intfloat/multilingual-e5-small,voyager,18,13,10,7,13,12,13,12,13,13,0.859,1.38,3,1.5
+intfloat/multilingual-e5-small,amazon_en,240,22,21,18,22,22,22,22,22,22,0.977,1.05,2,12.4
+intfloat/multilingual-e5-small,amazon_tr,240,22,19,16,21,21,21,21,22,22,0.916,1.36,7,13.8
+intfloat/multilingual-e5-large,voyager,18,13,11,8,12,11,12,11,13,13,0.893,1.69,9,14.3
+intfloat/multilingual-e5-large,amazon_en,240,22,22,19,22,22,22,22,22,22,1.0,1.0,1,133.1
+intfloat/multilingual-e5-large,amazon_tr,240,22,22,19,22,22,22,22,22,22,1.0,1.0,1,157.5
+BAAI/bge-m3,voyager,18,13,11,7,13,12,13,12,13,13,0.91,1.23,3,23.7
+BAAI/bge-m3,amazon_en,240,22,21,18,22,22,22,22,22,22,0.97,1.09,3,197.8
+BAAI/bge-m3,amazon_tr,240,22,20,17,21,21,21,21,22,22,0.936,1.45,10,156.8
