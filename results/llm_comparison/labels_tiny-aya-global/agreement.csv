@@ -1,0 +1,9 @@
+﻿scope,label,n_rows,n_agree,raw_agreement,cohen_kappa
+all,correctness,38,36,0.947,0.83
+all,hallucination,38,36,0.947,0.723
+en,correctness,15,14,0.933,0.762
+en,hallucination,15,14,0.933,0.0
+tr,correctness,23,22,0.957,0.868
+tr,hallucination,23,22,0.957,0.832
+all_excl_consulted,correctness,29,29,1.0,1.0
+all_excl_consulted,hallucination,29,29,1.0,1.0
