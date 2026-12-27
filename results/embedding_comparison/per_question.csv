@@ -170,3 +170,60 @@ BAAI/bge-m3,amazon_tr,B04_tr,B04,B,P2 | P3,1,0,1,1,1,1,1,1,1,P3 | P2 | P4
 BAAI/bge-m3,amazon_tr,D01_tr,D01,D,P3,1,1,1,1,1,1,1,1,1,P3 | P2 | P1
 BAAI/bge-m3,amazon_tr,D02_tr,D02,D,P2,1,1,1,1,1,1,1,1,1,P2 | P3 | P1
 BAAI/bge-m3,amazon_tr,D03_tr,D03,D,P4 | P5,1,0,1,1,1,1,1,1,1,P4 | P2 | P5
+BILGEM-AI/Bilge-embedding-1B,voyager,1,,A,Playback,1,1,1,1,1,1,1,1,1,Playback | Manufacturing | Manufacturing
+BILGEM-AI/Bilge-embedding-1B,voyager,2,,A,Manufacturing,0,0,0,0,1,1,1,1,4,Playback | Manufacturing | Background
+BILGEM-AI/Bilge-embedding-1B,voyager,3,,A,Contents,0,0,1,1,1,1,1,1,3,Playback | Playback | Contents
+BILGEM-AI/Bilge-embedding-1B,voyager,4,,A,Contents,1,1,1,1,1,1,1,1,1,Contents | Manufacturing | Background
+BILGEM-AI/Bilge-embedding-1B,voyager,5,,A,Contents,0,0,1,1,1,1,1,1,2,Contents | Contents | Contents
+BILGEM-AI/Bilge-embedding-1B,voyager,6,,A,Background,0,0,1,1,1,1,1,1,2,Background | Background | Publications
+BILGEM-AI/Bilge-embedding-1B,voyager,7,,A,Manufacturing,0,0,1,1,1,1,1,1,2,Contents | Manufacturing | Publications
+BILGEM-AI/Bilge-embedding-1B,voyager,8,,A,Publications,1,1,1,1,1,1,1,1,1,Publications | Publications | Background
+BILGEM-AI/Bilge-embedding-1B,voyager,9,,A,Manufacturing,1,1,1,1,1,1,1,1,1,Manufacturing | Playback | Background
+BILGEM-AI/Bilge-embedding-1B,voyager,10,,B,Background|Contents|Playback,0,0,1,0,1,0,1,1,3,Background | Contents | Contents
+BILGEM-AI/Bilge-embedding-1B,voyager,11,,B,Contents,1,0,1,1,1,1,1,1,1,Contents | Contents | Contents
+BILGEM-AI/Bilge-embedding-1B,voyager,14,,D,Introduction|Journey,1,0,1,1,1,1,1,1,1,Introduction | Journey | Journey
+BILGEM-AI/Bilge-embedding-1B,voyager,15,,D,Contents,1,0,1,1,1,1,1,1,1,Contents | Contents | Contents
+BILGEM-AI/Bilge-embedding-1B,amazon_en,A01_en,A01,A,P1,1,1,1,1,1,1,1,1,1,P1 | P4 | P5
+BILGEM-AI/Bilge-embedding-1B,amazon_en,A02_en,A02,A,P1,1,1,1,1,1,1,1,1,1,P1 | P5 | P2
+BILGEM-AI/Bilge-embedding-1B,amazon_en,A03_en,A03,A,P1,1,1,1,1,1,1,1,1,1,P1 | P5 | P2
+BILGEM-AI/Bilge-embedding-1B,amazon_en,A04_en,A04,A,P1,1,1,1,1,1,1,1,1,1,P1 | P5 | P2
+BILGEM-AI/Bilge-embedding-1B,amazon_en,A05_en,A05,A,P1,1,1,1,1,1,1,1,1,1,P1 | P2 | P3
+BILGEM-AI/Bilge-embedding-1B,amazon_en,A06_en,A06,A,P1,1,1,1,1,1,1,1,1,1,P1 | P4 | P5
+BILGEM-AI/Bilge-embedding-1B,amazon_en,A07_en,A07,A,P2,1,1,1,1,1,1,1,1,1,P2 | P3 | P4
+BILGEM-AI/Bilge-embedding-1B,amazon_en,A08_en,A08,A,P2,1,1,1,1,1,1,1,1,1,P2 | P3 | P1
+BILGEM-AI/Bilge-embedding-1B,amazon_en,A09_en,A09,A,P3,1,1,1,1,1,1,1,1,1,P3 | P5 | P2
+BILGEM-AI/Bilge-embedding-1B,amazon_en,A10_en,A10,A,P3,1,1,1,1,1,1,1,1,1,P3 | P5 | P2
+BILGEM-AI/Bilge-embedding-1B,amazon_en,A11_en,A11,A,P4,1,1,1,1,1,1,1,1,1,P4 | P5 | P1
+BILGEM-AI/Bilge-embedding-1B,amazon_en,A12_en,A12,A,P5,1,1,1,1,1,1,1,1,1,P5 | P2 | P3
+BILGEM-AI/Bilge-embedding-1B,amazon_en,A13_en,A13,A,P5,1,1,1,1,1,1,1,1,1,P5 | D142 | D84
+BILGEM-AI/Bilge-embedding-1B,amazon_en,A14_en,A14,A,P5,1,1,1,1,1,1,1,1,1,P5 | P4 | P3
+BILGEM-AI/Bilge-embedding-1B,amazon_en,A15_en,A15,A,P5,1,1,1,1,1,1,1,1,1,P5 | D189 | D31
+BILGEM-AI/Bilge-embedding-1B,amazon_en,B01_en,B01,B,P1,1,1,1,1,1,1,1,1,1,P1 | P5 | P2
+BILGEM-AI/Bilge-embedding-1B,amazon_en,B02_en,B02,B,P1 | P5,1,0,1,1,1,1,1,1,1,P5 | P2 | P1
+BILGEM-AI/Bilge-embedding-1B,amazon_en,B03_en,B03,B,P5,1,1,1,1,1,1,1,1,1,P5 | P3 | P4
+BILGEM-AI/Bilge-embedding-1B,amazon_en,B04_en,B04,B,P2 | P3,1,0,1,1,1,1,1,1,1,P3 | P2 | P4
+BILGEM-AI/Bilge-embedding-1B,amazon_en,D01_en,D01,D,P3,1,1,1,1,1,1,1,1,1,P3 | P2 | P5
+BILGEM-AI/Bilge-embedding-1B,amazon_en,D02_en,D02,D,P2,1,1,1,1,1,1,1,1,1,P2 | P3 | P4
+BILGEM-AI/Bilge-embedding-1B,amazon_en,D03_en,D03,D,P4 | P5,1,0,1,1,1,1,1,1,1,P5 | P4 | P2
+BILGEM-AI/Bilge-embedding-1B,amazon_tr,A01_tr,A01,A,P1,1,1,1,1,1,1,1,1,1,P1 | P2 | P5
+BILGEM-AI/Bilge-embedding-1B,amazon_tr,A02_tr,A02,A,P1,1,1,1,1,1,1,1,1,1,P1 | P5 | P2
+BILGEM-AI/Bilge-embedding-1B,amazon_tr,A03_tr,A03,A,P1,1,1,1,1,1,1,1,1,1,P1 | P5 | P2
+BILGEM-AI/Bilge-embedding-1B,amazon_tr,A04_tr,A04,A,P1,1,1,1,1,1,1,1,1,1,P1 | P2 | P3
+BILGEM-AI/Bilge-embedding-1B,amazon_tr,A05_tr,A05,A,P1,1,1,1,1,1,1,1,1,1,P1 | P2 | P3
+BILGEM-AI/Bilge-embedding-1B,amazon_tr,A06_tr,A06,A,P1,1,1,1,1,1,1,1,1,1,P1 | P4 | P5
+BILGEM-AI/Bilge-embedding-1B,amazon_tr,A07_tr,A07,A,P2,1,1,1,1,1,1,1,1,1,P2 | P3 | P4
+BILGEM-AI/Bilge-embedding-1B,amazon_tr,A08_tr,A08,A,P2,1,1,1,1,1,1,1,1,1,P2 | P3 | P1
+BILGEM-AI/Bilge-embedding-1B,amazon_tr,A09_tr,A09,A,P3,1,1,1,1,1,1,1,1,1,P3 | P5 | P2
+BILGEM-AI/Bilge-embedding-1B,amazon_tr,A10_tr,A10,A,P3,1,1,1,1,1,1,1,1,1,P3 | P5 | P2
+BILGEM-AI/Bilge-embedding-1B,amazon_tr,A11_tr,A11,A,P4,1,1,1,1,1,1,1,1,1,P4 | P5 | P2
+BILGEM-AI/Bilge-embedding-1B,amazon_tr,A12_tr,A12,A,P5,1,1,1,1,1,1,1,1,1,P5 | P2 | P3
+BILGEM-AI/Bilge-embedding-1B,amazon_tr,A13_tr,A13,A,P5,1,1,1,1,1,1,1,1,1,P5 | D68 | D188
+BILGEM-AI/Bilge-embedding-1B,amazon_tr,A14_tr,A14,A,P5,1,1,1,1,1,1,1,1,1,P5 | P4 | P3
+BILGEM-AI/Bilge-embedding-1B,amazon_tr,A15_tr,A15,A,P5,1,1,1,1,1,1,1,1,1,P5 | D189 | D188
+BILGEM-AI/Bilge-embedding-1B,amazon_tr,B01_tr,B01,B,P1,1,1,1,1,1,1,1,1,1,P1 | P2 | P3
+BILGEM-AI/Bilge-embedding-1B,amazon_tr,B02_tr,B02,B,P1 | P5,1,0,1,1,1,1,1,1,1,P5 | P2 | P1
+BILGEM-AI/Bilge-embedding-1B,amazon_tr,B03_tr,B03,B,P5,1,1,1,1,1,1,1,1,1,P5 | P3 | D188
+BILGEM-AI/Bilge-embedding-1B,amazon_tr,B04_tr,B04,B,P2 | P3,1,0,1,1,1,1,1,1,1,P3 | P2 | P4
+BILGEM-AI/Bilge-embedding-1B,amazon_tr,D01_tr,D01,D,P3,1,1,1,1,1,1,1,1,1,P3 | P2 | P4
+BILGEM-AI/Bilge-embedding-1B,amazon_tr,D02_tr,D02,D,P2,1,1,1,1,1,1,1,1,1,P2 | P3 | P4
+BILGEM-AI/Bilge-embedding-1B,amazon_tr,D03_tr,D03,D,P4 | P5,1,0,1,1,1,1,1,1,1,P4 | P5 | P2

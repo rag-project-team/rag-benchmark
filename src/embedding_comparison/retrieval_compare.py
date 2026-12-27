@@ -8,7 +8,12 @@ Modeller:
   - intfloat/multilingual-e5-small  (şimdiye kadar kullanılan, ~118M)
   - intfloat/multilingual-e5-large  (aynı aile, büyük, ~560M)
   - BAAI/bge-m3                     (farklı aile, ~568M)
+  - BILGEM-AI/Bilge-embedding-1B    (TÜBİTAK BİLGEM, Türkçe odaklı, ~1B; lisanslı,
+                                     önce Hugging Face'te kabul ve `hf auth login`)
 e5 modelleri "query: " / "passage: " ön eki ister; BGE-M3 ön ek istemez.
+Bilge'nin soru yönergesi (Türkçe) modelin kendi ayar dosyasındadır; encode_query /
+encode_document ile eklenir. İngilizce sorulara da aynı Türkçe yönerge eklenir.
+Ölçümden önce model kartındaki örnek çalıştırılıp benzerlikler karşılaştırılır.
 
 Veri setleri:
   - voyager   : data/voyager_clean.txt, 200/40 kelimelik parçalar (18 parça)
@@ -29,7 +34,8 @@ aynı çıkmalıdır (ölçüm kodunun değişmediğinin kanıtı).
 
 Kullanım:
     python src/embedding_comparison/retrieval_compare.py
-    python src/embedding_comparison/retrieval_compare.py --models BAAI/bge-m3
+    python src/embedding_comparison/retrieval_compare.py --models BILGEM-AI/Bilge-embedding-1B
+Yalnızca bazı modeller çalıştırılırsa diğerlerinin kayıtlı sonuçları korunur.
 Çıktı:
     results/embedding_comparison/per_question.csv  (model × veri seti × soru)
     results/embedding_comparison/summary.csv       (model × veri seti özeti)
@@ -55,7 +61,9 @@ MODELS = {
     "intfloat/multilingual-e5-small": ("query: ", "passage: "),
     "intfloat/multilingual-e5-large": ("query: ", "passage: "),
     "BAAI/bge-m3": ("", ""),
+    "BILGEM-AI/Bilge-embedding-1B": None,   # ifadeler modelin ayar dosyasından
 }
+BILGE = "BILGEM-AI/Bilge-embedding-1B"
 K_VALUES = [1, 3, 5, 10]
 OUT_DIR = Path("results/embedding_comparison")
 
@@ -86,14 +94,61 @@ def load_datasets():
     return datasets
 
 
-def evaluate(model, model_name, ds_name, chunks, is_target, questions):
+def load_model(model_name):
+    from sentence_transformers import SentenceTransformer
+
+    if model_name != BILGE:
+        return SentenceTransformer(model_name)
+    import torch
+    # Kart bfloat16 öneriyor; CPU'da float32 kullanılır (daha hassas)
+    dtype = torch.bfloat16 if torch.cuda.is_available() else torch.float32
+    model = SentenceTransformer(model_name, trust_remote_code=True,
+                                model_kwargs={"dtype": dtype})
+    check_bilge_example(model)
+    return model
+
+
+def check_bilge_example(model):
+    """Model kartındaki örnek aynı benzerlikleri vermeli (model doğru yüklendi mi?)."""
+    queries = [
+        "Grip aşısı ne sıklıkla yaptırılmalı?",
+        "Tansiyonu yüksek olan biri günlük hayatında nelere dikkat etmeli?",
+    ]
+    documents = [
+        "Grip virüsü her yıl değiştiği için grip aşısının her sonbahar yeniden yaptırılması önerilir.",
+        "Tetanoz aşısı yaklaşık on yıl koruma sağlar; bu süre dolunca hatırlatma dozu yaptırmak gerekir.",
+        "Hipertansiyon hastalarına tuz tüketimini azaltmaları, düzenli yürüyüş yapmaları ve kilo vermeleri önerilir.",
+        "Kolesterolü düşürmek için hayvansal yağları azaltmak ve sebze, baklagil gibi lifli besinleri daha sık tüketmek gerekir.",
+    ]
+    expected = np.array([[0.6774, 0.4317, 0.1490, 0.1257],
+                         [0.0958, 0.1642, 0.5617, 0.3338]])
+    q = model.encode_query(queries, normalize_embeddings=True)
+    d = model.encode_document(documents, normalize_embeddings=True)
+    diff = float(np.abs(q @ d.T - expected).max())
+    print(f"  Kart örneği: en büyük fark {diff:.4f}")
+    if diff > 0.03:
+        print(np.round(q @ d.T, 4))
+        sys.exit("  HATA: benzerlikler model kartıyla uyuşmuyor, ölçüm yapılmadı.")
+    print("  Kontrol OK: benzerlikler model kartıyla uyumlu")
+
+
+def encode(model, model_name, questions, passages):
+    if model_name == BILGE:
+        return (model.encode_query(questions, normalize_embeddings=True),
+                model.encode_document(passages, normalize_embeddings=True, batch_size=4))
     q_prefix, p_prefix = MODELS[model_name]
+    p = model.encode([p_prefix + t for t in passages], normalize_embeddings=True)
+    q = model.encode([q_prefix + t for t in questions], normalize_embeddings=True)
+    return q, p
+
+
+def evaluate(model, model_name, ds_name, chunks, is_target, questions):
     texts_norm = [normalize(c.text) for c in chunks]
     evaluated = [q for q in questions if q["snippets"]]
 
     t0 = time.perf_counter()
-    chunk_vecs = model.encode([p_prefix + c.text for c in chunks], normalize_embeddings=True)
-    q_vecs = model.encode([q_prefix + q["question"] for q in evaluated], normalize_embeddings=True)
+    q_vecs, chunk_vecs = encode(model, model_name, [q["question"] for q in evaluated],
+                                [c.text for c in chunks])
     encode_s = time.perf_counter() - t0
 
     ranking = np.argsort(-(q_vecs @ chunk_vecs.T), axis=1, kind="stable")
@@ -157,6 +212,16 @@ def check_against_old(rows, ds_name):
         print(f"  Kontrol OK: e5-small sonuçları eski {path.name} ile aynı")
 
 
+def keep_other_models(path, rows, run_models):
+    """Bu çalıştırmada olmayan modellerin kayıtlı satırlarını korur."""
+    old = []
+    if path.exists():
+        with open(path, encoding="utf-8", newline="") as f:
+            old = [r for r in csv.DictReader(f) if r["model"] not in run_models]
+    order = {m: i for i, m in enumerate(MODELS)}
+    return sorted(old + rows, key=lambda r: order.get(r["model"], len(order)))
+
+
 def write_csv(path, rows):
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="") as f:
@@ -168,19 +233,17 @@ def write_csv(path, rows):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", nargs="+", default=list(MODELS),
-                    help="çalıştırılacak modeller (varsayılan: üçü)")
+                    help="çalıştırılacak modeller (varsayılan: hepsi)")
     args = ap.parse_args()
     for m in args.models:
         if m not in MODELS:
             sys.exit(f"Bilinmeyen model: {m}. Seçenekler: {', '.join(MODELS)}")
 
-    from sentence_transformers import SentenceTransformer
-
     datasets = load_datasets()
     all_rows, summaries = [], []
     for model_name in args.models:
         print(f"\n=== {model_name} ===")
-        model = SentenceTransformer(model_name)
+        model = load_model(model_name)
         print(f"  cihaz: {model.device}")
         for ds_name, (chunks, is_target, questions) in datasets.items():
             rows, summary = evaluate(model, model_name, ds_name, chunks, is_target, questions)
@@ -194,6 +257,8 @@ def main():
         del model
         gc.collect()
 
+    all_rows = keep_other_models(OUT_DIR / "per_question.csv", all_rows, args.models)
+    summaries = keep_other_models(OUT_DIR / "summary.csv", summaries, args.models)
     write_csv(OUT_DIR / "per_question.csv", all_rows)
     write_csv(OUT_DIR / "summary.csv", summaries)
 
@@ -203,7 +268,7 @@ def main():
     for s in summaries:
         n = s["n_questions"]
         print(f"{s['model']:<32} {s['dataset']:<10} {s['hit@1']:>3}/{n:<2} {s['full@1']:>4}/{n:<2} "
-              f"{s['hit@3']:>3}/{n:<2} {s['full@3']:>4}/{n:<2} {s['mrr']:>6.3f} {str(s['max_first_rank']):>8}")
+              f"{s['hit@3']:>3}/{n:<2} {s['full@3']:>4}/{n:<2} {float(s['mrr']):>6.3f} {str(s['max_first_rank']):>8}")
     print(f"\nSonuçlar: {OUT_DIR}/per_question.csv, {OUT_DIR}/summary.csv")
 
 

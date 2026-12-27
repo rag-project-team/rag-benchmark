@@ -8,3 +8,6 @@ intfloat/multilingual-e5-large,amazon_tr,240,22,22,19,22,22,22,22,22,22,1.0,1.0,
 BAAI/bge-m3,voyager,18,13,11,7,13,12,13,12,13,13,0.91,1.23,3,23.7
 BAAI/bge-m3,amazon_en,240,22,21,18,22,22,22,22,22,22,0.97,1.09,3,197.8
 BAAI/bge-m3,amazon_tr,240,22,20,17,21,21,21,21,22,22,0.936,1.45,10,156.8
+BILGEM-AI/Bilge-embedding-1B,voyager,18,13,7,4,12,11,13,12,13,13,0.724,1.77,4,31.2
+BILGEM-AI/Bilge-embedding-1B,amazon_en,240,22,22,19,22,22,22,22,22,22,1.0,1.0,1,447.6
+BILGEM-AI/Bilge-embedding-1B,amazon_tr,240,22,22,19,22,22,22,22,22,22,1.0,1.0,1,492.5
