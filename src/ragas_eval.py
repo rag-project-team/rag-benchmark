@@ -4,6 +4,11 @@ RAGAS evaluation of the Voyager RAG vs no-RAG answers.
 Judge LLM: Gemini (Google AI Studio, free tier) through Google's
 OpenAI-compatible endpoint. The API key is read from the GEMINI_API_KEY
 environment variable; it is never written to code or files.
+With --judge gemma the same answers are judged by gemma-4-31b on EVREN
+(key: EVREN_API_KEY), the judge used in the Amazon experiments, so that the
+faithfulness scores of the two texts are measured by the same judge. Those
+scores go to a separate file (ragas_scores_gemma-4-31b.csv); the Gemini
+scores are not changed.
 
 Metric
 - RAG rows only: faithfulness (see metric_calls() for why the other
@@ -24,6 +29,7 @@ Rows that already have a score are skipped, so the script can be stopped
 Usage (from the repo root):
     python src/ragas_eval.py --limit 2     # small test: first 2 questions
     python src/ragas_eval.py               # all questions
+    python src/ragas_eval.py --judge gemma # all questions, judge gemma-4-31b
 """
 import argparse
 import asyncio
@@ -49,6 +55,13 @@ OUT_FILE = Path("results/rag_vs_no_rag/ragas/ragas_scores.csv")
 
 JUDGE_MODEL = "gemini-3.5-flash"
 GEMINI_OPENAI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
+
+# --judge name -> (model, base URL, API key variable, output file)
+JUDGES = {
+    "gemini": (JUDGE_MODEL, GEMINI_OPENAI_URL, "GEMINI_API_KEY", OUT_FILE),
+    "gemma": ("gemma-4-31b", "https://evren-llmapi.ssyz.org.tr/v1", "EVREN_API_KEY",
+              OUT_FILE.with_name("ragas_scores_gemma-4-31b.csv")),
+}
 
 PAUSE_BETWEEN_CALLS = 4      # seconds between metric calls (free-tier rate limit)
 RATE_LIMIT_WAIT = 65         # seconds to wait after a rate-limit error
@@ -138,17 +151,44 @@ def load_done():
     return done
 
 
+def latest_faithfulness(path):
+    """id -> score string of the RAG rows; the latest valid row wins."""
+    scores = {}
+    for r in read_csv(path):
+        if r["metric"] == "faithfulness" and r["system"] == "rag" and (
+                r["score"] not in ("", "nan") or r["error"] == SKIP_ABSTENTION):
+            scores[r["id"]] = r["score"]
+    return scores
+
+
+def print_judge_comparison():
+    """Gemini vs gemma scores side by side (printed only, not saved)."""
+    old = latest_faithfulness(JUDGES["gemini"][3])
+    new = latest_faithfulness(JUDGES["gemma"][3])
+    print(f"\n{'id':>3}  {'gemini':>7}  {'gemma':>7}")
+    for qid in sorted(old, key=int):
+        print(f"{qid:>3}  {old[qid]:>7}  {new.get(qid, 'missing'):>7}")
+    for name, scores in (("gemini", old), ("gemma", new)):
+        values = [float(v) for v in scores.values() if v != "nan"]
+        if values:
+            print(f"mean {name}: {sum(values) / len(values):.3f} (n={len(values)})")
+
+
 async def main():
+    global JUDGE_MODEL, OUT_FILE
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=None,
                         help="only evaluate the first N questions (for testing)")
+    parser.add_argument("--judge", choices=list(JUDGES), default="gemini",
+                        help="judge LLM (default: gemini)")
     args = parser.parse_args()
+    JUDGE_MODEL, base_url, key_name, OUT_FILE = JUDGES[args.judge]
 
-    api_key = os.environ.get("GEMINI_API_KEY")
+    api_key = os.environ.get(key_name)
     if not api_key:
-        raise SystemExit("GEMINI_API_KEY environment variable is not set")
+        raise SystemExit(f"{key_name} environment variable is not set")
 
-    client = AsyncOpenAI(api_key=api_key, base_url=GEMINI_OPENAI_URL, timeout=120)
+    client = AsyncOpenAI(api_key=api_key, base_url=base_url, timeout=120)
     llm = llm_factory(JUDGE_MODEL, provider="openai", client=client,
                       temperature=0, max_tokens=8192)
 
@@ -222,6 +262,8 @@ async def main():
                 await asyncio.sleep(PAUSE_BETWEEN_CALLS)
 
     print(f"\nScores written to {OUT_FILE}")
+    if args.judge == "gemma":
+        print_judge_comparison()
 
 
 if __name__ == "__main__":

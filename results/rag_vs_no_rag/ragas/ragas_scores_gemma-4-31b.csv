@@ -1,0 +1,16 @@
+﻿id,type,system,metric,score,error,seconds,judge_model,ragas_version,timestamp
+1,A,rag,faithfulness,1.0,,11.1,gemma-4-31b,0.4.3,2026-12-27T09:20:20+00:00
+2,A,rag,faithfulness,1.0,,13.8,gemma-4-31b,0.4.3,2026-12-27T09:20:38+00:00
+3,A,rag,faithfulness,1.0,,10.9,gemma-4-31b,0.4.3,2026-12-27T09:20:53+00:00
+4,A,rag,faithfulness,1.0,,13.2,gemma-4-31b,0.4.3,2026-12-27T09:21:10+00:00
+5,A,rag,faithfulness,1.0,,11.5,gemma-4-31b,0.4.3,2026-12-27T09:21:26+00:00
+6,A,rag,faithfulness,1.0,,11.7,gemma-4-31b,0.4.3,2026-12-27T09:21:41+00:00
+7,A,rag,faithfulness,1.0,,23.4,gemma-4-31b,0.4.3,2026-12-27T09:22:09+00:00
+8,A,rag,faithfulness,1.0,,14.4,gemma-4-31b,0.4.3,2026-12-27T09:22:27+00:00
+9,A,rag,faithfulness,1.0,,27.9,gemma-4-31b,0.4.3,2026-12-27T09:22:59+00:00
+10,B,rag,faithfulness,1.0,,32.3,gemma-4-31b,0.4.3,2026-12-27T09:23:35+00:00
+11,B,rag,faithfulness,1.0,,26.5,gemma-4-31b,0.4.3,2026-12-27T09:24:06+00:00
+12,C,rag,faithfulness,nan,skipped: abstention (no claims to verify),0,gemma-4-31b,0.4.3,2026-12-27T09:24:10+00:00
+13,C,rag,faithfulness,nan,skipped: abstention (no claims to verify),0,gemma-4-31b,0.4.3,2026-12-27T09:24:10+00:00
+14,D,rag,faithfulness,1.0,,10.3,gemma-4-31b,0.4.3,2026-12-27T09:24:20+00:00
+15,D,rag,faithfulness,1.0,,19.4,gemma-4-31b,0.4.3,2026-12-27T09:24:44+00:00
