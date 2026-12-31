@@ -174,3 +174,5 @@ xxhash==4.0.2
 yarl==1.25.1
 zstandard==0.25.0
 streamlit==1.68.0
+faiss-cpu==1.16.1
+qdrant-client==1.21.0
