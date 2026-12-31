@@ -1,0 +1,41 @@
+model,id,type,evidence_section,hit@1,full@1,hit@3,full@3,hit@5,full@5,hit@10,full@10,first_rank,top3_sections,top3_ids
+intfloat/multilingual-e5-small,A01_tr,A,"Madde 18, fıkra 1",0,0,1,1,1,1,1,1,3,Madde 10 | Madde 74 | Madde 18,kanun_6502-013 | kanun_6502-104 | kanun_6502-022
+intfloat/multilingual-e5-small,A02_tr,A,"Madde 48, fıkra 4",0,0,0,0,0,0,0,0,21,Madde 10 | Madde 77 | Madde 74,kanun_6502-013 | kanun_6502-116 | kanun_6502-104
+intfloat/multilingual-e5-small,A03_tr,A,"Madde 47/A, fıkra 5",1,1,1,1,1,1,1,1,1,Madde 47/A | Madde 74 | Madde 10,kanun_6502-056 | kanun_6502-104 | kanun_6502-013
+intfloat/multilingual-e5-small,A05_tr,A,"Madde 54, fıkra 2",1,1,1,1,1,1,1,1,1,Madde 54 | Madde 79 | Madde 4,kanun_6502-074 | kanun_6502-124 | kanun_6502-006
+intfloat/multilingual-e5-small,A06_tr,A,"Madde 7, fıkra 1",1,1,1,1,1,1,1,1,1,Madde 7 | Madde 10 | Madde 57/A,kanun_6502-010 | kanun_6502-013 | kanun_6502-078
+intfloat/multilingual-e5-small,A09_tr,A,"Madde 70, fıkra 3",1,1,1,1,1,1,1,1,1,Madde 70 | Madde 70 | Madde 68,kanun_6502-097 | kanun_6502-098 | kanun_6502-095
+intfloat/multilingual-e5-small,A11_tr,A,"Madde 24, fıkra 1",1,1,1,1,1,1,1,1,1,Madde 24 | Madde 28 | Geçici Madde 1,kanun_6502-028 | kanun_6502-032 | kanun_6502-132
+intfloat/multilingual-e5-small,A14_tr,A,"Madde 44, fıkra 1",1,1,1,1,1,1,1,1,1,Madde 44 | Madde 45 | Madde 42,kanun_6502-050 | kanun_6502-051 | kanun_6502-048
+intfloat/multilingual-e5-small,A18_tr,A,"Madde 4, fıkra 7",0,0,0,0,0,0,0,0,25,Madde 77 | Madde 73 | Madde 37,kanun_6502-120 | kanun_6502-101 | kanun_6502-043
+intfloat/multilingual-e5-small,A20_tr,A,"Madde 52, fıkra 5",0,0,0,0,0,0,1,1,7,Madde 15 | Madde 77 | Madde 11,kanun_6502-019 | kanun_6502-118 | kanun_6502-015
+intfloat/multilingual-e5-small,B01_tr,B,"Madde 11, fıkra 1 | Madde 11, fıkra 1 | Madde 11, fıkra 1 | Madde 11, fıkra 1",0,0,1,1,1,1,1,1,2,Madde 47 | Madde 11 | Madde 56,kanun_6502-054 | kanun_6502-014 | kanun_6502-076
+intfloat/multilingual-e5-small,B03_tr,B,"Madde 56, fıkra 2 | Madde 57/A, fıkra 2",1,0,1,1,1,1,1,1,1,Madde 57/A | Madde 56 | Madde 77,kanun_6502-078 | kanun_6502-076 | kanun_6502-112
+intfloat/multilingual-e5-small,B05_tr,B,"Madde 12, fıkra 1 | Madde 12, fıkra 1",0,0,0,0,0,0,1,1,7,Madde 73 | Madde 77 | Madde 77,kanun_6502-101 | kanun_6502-107 | kanun_6502-110
+intfloat/multilingual-e5-small,B07_tr,B,"Madde 28, fıkra 1 | Madde 28, fıkra 1 | Madde 28, fıkra 1",0,0,1,1,1,1,1,1,3,Madde 27 | Madde 37 | Madde 28,kanun_6502-031 | kanun_6502-043 | kanun_6502-032
+intfloat/multilingual-e5-small,B09_tr,B,"Madde 37, fıkra 2 | Madde 37, fıkra 2",1,1,1,1,1,1,1,1,1,Madde 37 | Madde 42 | Madde 36,kanun_6502-043 | kanun_6502-048 | kanun_6502-042
+intfloat/multilingual-e5-small,B10_tr,B,"Madde 51, fıkra 6 | Madde 51, fıkra 6",1,1,1,1,1,1,1,1,1,Madde 51 | Madde 51 | Madde 51,kanun_6502-068 | kanun_6502-067 | kanun_6502-069
+intfloat/multilingual-e5-small,D02_tr,D,"Madde 48, fıkra 4 | Madde 48, fıkra 4 | Madde 48, fıkra 4",0,0,0,0,1,1,1,1,5,Madde 10 | Madde 47 | Madde 74,kanun_6502-013 | kanun_6502-055 | kanun_6502-104
+intfloat/multilingual-e5-small,D05_tr,D,"Madde 52, fıkra 4 | Madde 52, fıkra 4",0,0,1,1,1,1,1,1,3,Madde 52 | Madde 73 | Madde 52,kanun_6502-071 | kanun_6502-101 | kanun_6502-070
+intfloat/multilingual-e5-small,D06_tr,D,"Madde 73/A, fıkra 1 | Madde 73/A, fıkra 1 | Madde 73/A, fıkra 1",1,1,1,1,1,1,1,1,1,Madde 73/A | Madde 73 | Madde 70,kanun_6502-103 | kanun_6502-101 | kanun_6502-098
+intfloat/multilingual-e5-small,D20_tr,D,"Madde 10, fıkra 2 | Madde 10, fıkra 2",0,0,0,0,0,0,1,1,7,Madde 73 | Madde 7 | Madde 74,kanun_6502-101 | kanun_6502-010 | kanun_6502-104
+intfloat/multilingual-e5-large,A01_tr,A,"Madde 18, fıkra 1",1,1,1,1,1,1,1,1,1,Madde 18 | Madde 19 | Madde 48,kanun_6502-022 | kanun_6502-023 | kanun_6502-059
+intfloat/multilingual-e5-large,A02_tr,A,"Madde 48, fıkra 4",0,0,1,1,1,1,1,1,2,Madde 74 | Madde 48 | Madde 47,kanun_6502-104 | kanun_6502-059 | kanun_6502-055
+intfloat/multilingual-e5-large,A03_tr,A,"Madde 47/A, fıkra 5",1,1,1,1,1,1,1,1,1,Madde 47/A | Madde 47/A | Madde 74,kanun_6502-056 | kanun_6502-057 | kanun_6502-104
+intfloat/multilingual-e5-large,A05_tr,A,"Madde 54, fıkra 2",1,1,1,1,1,1,1,1,1,Madde 54 | Madde 10 | Madde 11,kanun_6502-074 | kanun_6502-013 | kanun_6502-014
+intfloat/multilingual-e5-large,A06_tr,A,"Madde 7, fıkra 1",1,1,1,1,1,1,1,1,1,Madde 7 | Madde 11 | Madde 9,kanun_6502-010 | kanun_6502-014 | kanun_6502-012
+intfloat/multilingual-e5-large,A09_tr,A,"Madde 70, fıkra 3",1,1,1,1,1,1,1,1,1,Madde 70 | Madde 70 | Madde 73,kanun_6502-097 | kanun_6502-098 | kanun_6502-102
+intfloat/multilingual-e5-large,A11_tr,A,"Madde 24, fıkra 1",1,1,1,1,1,1,1,1,1,Madde 24 | Madde 28 | Madde 30,kanun_6502-028 | kanun_6502-032 | kanun_6502-035
+intfloat/multilingual-e5-large,A14_tr,A,"Madde 44, fıkra 1",1,1,1,1,1,1,1,1,1,Madde 44 | Madde 45 | Madde 42,kanun_6502-050 | kanun_6502-051 | kanun_6502-048
+intfloat/multilingual-e5-large,A18_tr,A,"Madde 4, fıkra 7",0,0,0,0,0,0,0,0,30,Madde 27 | Madde 37 | Madde 20,kanun_6502-031 | kanun_6502-043 | kanun_6502-024
+intfloat/multilingual-e5-large,A20_tr,A,"Madde 52, fıkra 5",1,1,1,1,1,1,1,1,1,Madde 52 | Madde 45 | Madde 11,kanun_6502-071 | kanun_6502-051 | kanun_6502-015
+intfloat/multilingual-e5-large,B01_tr,B,"Madde 11, fıkra 1 | Madde 11, fıkra 1 | Madde 11, fıkra 1 | Madde 11, fıkra 1",1,1,1,1,1,1,1,1,1,Madde 11 | Madde 58 | Madde 11,kanun_6502-014 | kanun_6502-079 | kanun_6502-015
+intfloat/multilingual-e5-large,B03_tr,B,"Madde 56, fıkra 2 | Madde 57/A, fıkra 2",1,0,1,1,1,1,1,1,1,Madde 57/A | Madde 56 | Madde 58,kanun_6502-078 | kanun_6502-076 | kanun_6502-079
+intfloat/multilingual-e5-large,B05_tr,B,"Madde 12, fıkra 1 | Madde 12, fıkra 1",0,0,1,1,1,1,1,1,2,Madde 11 | Madde 12 | Madde 48,kanun_6502-015 | kanun_6502-016 | kanun_6502-059
+intfloat/multilingual-e5-large,B07_tr,B,"Madde 28, fıkra 1 | Madde 28, fıkra 1 | Madde 28, fıkra 1",0,0,1,1,1,1,1,1,2,Madde 27 | Madde 28 | Madde 34,kanun_6502-031 | kanun_6502-032 | kanun_6502-039
+intfloat/multilingual-e5-large,B09_tr,B,"Madde 37, fıkra 2 | Madde 37, fıkra 2",1,1,1,1,1,1,1,1,1,Madde 37 | Madde 42 | Madde 34,kanun_6502-043 | kanun_6502-048 | kanun_6502-039
+intfloat/multilingual-e5-large,B10_tr,B,"Madde 51, fıkra 6 | Madde 51, fıkra 6",1,1,1,1,1,1,1,1,1,Madde 51 | Madde 51 | Madde 51,kanun_6502-068 | kanun_6502-069 | kanun_6502-067
+intfloat/multilingual-e5-large,D02_tr,D,"Madde 48, fıkra 4 | Madde 48, fıkra 4 | Madde 48, fıkra 4",1,1,1,1,1,1,1,1,1,Madde 48 | Madde 74 | Madde 47,kanun_6502-059 | kanun_6502-104 | kanun_6502-055
+intfloat/multilingual-e5-large,D05_tr,D,"Madde 52, fıkra 4 | Madde 52, fıkra 4",0,0,1,1,1,1,1,1,2,Madde 52 | Madde 52 | Madde 49,kanun_6502-071 | kanun_6502-070 | kanun_6502-063
+intfloat/multilingual-e5-large,D06_tr,D,"Madde 73/A, fıkra 1 | Madde 73/A, fıkra 1 | Madde 73/A, fıkra 1",1,1,1,1,1,1,1,1,1,Madde 73/A | Madde 68 | Madde 70,kanun_6502-103 | kanun_6502-095 | kanun_6502-098
+intfloat/multilingual-e5-large,D20_tr,D,"Madde 10, fıkra 2 | Madde 10, fıkra 2",0,0,0,0,1,1,1,1,5,Madde 11 | Madde 11 | Madde 15,kanun_6502-014 | kanun_6502-015 | kanun_6502-019
