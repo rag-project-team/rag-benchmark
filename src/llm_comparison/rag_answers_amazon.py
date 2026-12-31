@@ -10,18 +10,29 @@ klasörü değiştirilir.
 Sonda getirilen parçaların qwen3 çalıştırmasıyla aynı olduğu kontrol edilir
 (aynı değilse karşılaştırma yalnızca LLM farkını ölçmez).
 
-Kullanım (Ollama açıkken, proje klasöründen):
-    python src/llm_comparison/rag_answers_amazon.py
+İki tür model vardır: bilgisayarda Ollama ile çalışanlar ve EVREN API'sinden
+çağrılanlar. EVREN'de yalnızca ollama.chat çağrısının yerine API çağrısı konur;
+istem, temperature 0 ve 256 token sınırı aynıdır, düşünme modu kapatılır.
+EVREN anahtarı EVREN_API_KEY ortam değişkeninden okunur, dosyaya yazılmaz.
+EVREN süreleri ağ gecikmesini de içerir, yerel sürelerle karşılaştırılmaz.
+
+Kullanım (proje klasöründen):
+    python src/llm_comparison/rag_answers_amazon.py                              # Ollama açıkken
+    python src/llm_comparison/rag_answers_amazon.py --model deepseek-v4.1-flash  # EVREN
 Çıktı:
-    results/llm_comparison/rag_answers_tiny-aya-global/rag_answers_en.csv
-    results/llm_comparison/rag_answers_tiny-aya-global/rag_answers_tr.csv
+    results/llm_comparison/rag_answers_<model>/rag_answers_en.csv
+    results/llm_comparison/rag_answers_<model>/rag_answers_tr.csv
 """
 from __future__ import annotations
 
 import argparse
 import importlib.util
+import os
 import sys
+import time
+from datetime import date
 from pathlib import Path
+from types import SimpleNamespace
 
 import pandas as pd
 
@@ -33,13 +44,72 @@ sys.path.insert(0, str(SRC))
 MODELS = {
     "tiny-aya-global": ("hf.co/CohereLabs/tiny-aya-global-GGUF:Q4_K_M", "33e2ef2c3145"),
 }
+# EVREN'den çağrılan modeller (kısa ad = API'deki ad)
+EVREN_MODELS = ["deepseek-v4.1-flash"]
+EVREN_URL = "https://evren-llmapi.ssyz.org.tr/v1"
+MAX_RETRIES = 4
+
+
+class ChatResult(dict):
+    """ollama.chat cevabı gibi okunur: r["message"]["content"], r.done_reason."""
+    done_reason = None
+
+
+def evren_chat_client():
+    """rag_answers.py'nin kullandığı ollama.chat'in EVREN karşılığı."""
+    from openai import OpenAI
+
+    api_key = os.environ.get("EVREN_API_KEY")
+    if not api_key:
+        raise SystemExit("EVREN_API_KEY ortam değişkeni tanımlı değil")
+    client = OpenAI(api_key=api_key, base_url=EVREN_URL, timeout=120)
+
+    def chat(model, messages, options):
+        for attempt in range(1, MAX_RETRIES + 1):
+            start = time.perf_counter()
+            try:
+                r = client.chat.completions.create(
+                    model=model, messages=messages,
+                    temperature=options["temperature"],
+                    max_tokens=options["num_predict"],
+                    extra_body={"chat_template_kwargs": {"thinking": False,
+                                                         "enable_thinking": False}},
+                )
+                break
+            except Exception as e:
+                if attempt == MAX_RETRIES:
+                    raise
+                print(f"  hata ({type(e).__name__}), {15 * attempt} sn sonra tekrar denenecek")
+                time.sleep(15 * attempt)
+
+        msg = r.choices[0].message.model_dump()
+        if msg.get("reasoning") or msg.get("reasoning_content"):
+            raise SystemExit("Düşünme modu kapanmamış, çalıştırma durduruldu.")
+        if r.model != model:
+            raise SystemExit(f"İstenen model {model}, cevap veren model {r.model}")
+        out = ChatResult(
+            message={"content": msg.get("content") or ""},
+            load_duration=0,
+            total_duration=(time.perf_counter() - start) * 1e9,
+            prompt_eval_count=r.usage.prompt_tokens,
+            eval_count=r.usage.completion_tokens,
+        )
+        out.done_reason = r.choices[0].finish_reason
+        return out
+
+    return SimpleNamespace(chat=chat)
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", choices=list(MODELS), default="tiny-aya-global")
+    ap.add_argument("--model", choices=[*MODELS, *EVREN_MODELS], default="tiny-aya-global")
     args = ap.parse_args()
-    ollama_name, model_id = MODELS[args.model]
+    on_evren = args.model in EVREN_MODELS
+    if on_evren:
+        evren = evren_chat_client()
+        model_name, model_id = args.model, f"EVREN, {date.today()}, thinking off"
+    else:
+        model_name, model_id = MODELS[args.model]
 
     # 1) Amazon cevap script'ini olduğu gibi yükle
     path = SRC / "amazon_tr_vs_en" / "rag_answers.py"
@@ -48,12 +118,14 @@ def main():
     spec.loader.exec_module(amazon)
 
     # 2) Yalnızca LLM'i ve çıktı klasörünü değiştir
-    amazon.base.MODEL = ollama_name
+    if on_evren:
+        amazon.ollama = evren
+    amazon.base.MODEL = model_name
     amazon.base.MODEL_ID = model_id
     out_dir = ROOT / "results" / "llm_comparison" / f"rag_answers_{args.model}"
     amazon.OUT_DIR = out_dir
 
-    print(f"LLM: {ollama_name} ({model_id})")
+    print(f"LLM: {model_name} ({model_id})")
     print(f"Çıktı klasörü: {out_dir.relative_to(ROOT)}")
     for lang in amazon.LANGS:
         amazon.run(lang)
