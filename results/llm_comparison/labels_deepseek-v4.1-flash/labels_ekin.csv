@@ -1,8 +1,8 @@
 ﻿id,type,evidence_section,question,reference_answer,system,answer,correctness,hallucination,comment
 A01,A,P1,What kind of forest is the Amazon rainforest?,moist broadleaf forest,en,A moist broadleaf forest.,correct,no,
 A01,A,P1,Amazon yağmur ormanı ne tür bir ormandır?,nemli geniş yapraklı orman,tr,Nemli geniş yapraklı ormandır.,correct,no,
-A02,A,P1,How many square kilometres does the Amazon basin cover?,"7,000,000 square kilometres",en,"Nemli geniş yapraklı ormandır.",correct,no,
-A02,A,P1,Amazon havzası kaç kilometre karelik bir alanı kaplar?,7.000.000 kilometre kare,tr,Nemli geniş yapraklı ormandır.,correct,no,
+A02,A,P1,How many square kilometres does the Amazon basin cover?,"7,000,000 square kilometres",en,"7,000,000 square kilometres",correct,no,
+A02,A,P1,Amazon havzası kaç kilometre karelik bir alanı kaplar?,7.000.000 kilometre kare,tr,Amazon havzası 7.000.000 kilometre karelik bir alanı kaplamaktadır.,correct,no,
 A03,A,P1,How many square kilometres of the Amazon basin are covered by rainforest?,"5,500,000 square kilometres",en,"5,500,000 square kilometres",correct,no,
 A03,A,P1,Amazon havzasının kaç kilometre karesi yağmur ormanıyla kaplıdır?,5.500.000 kilometre kare,tr,5.500.000 kilometre karesi yağmur ormanıyla kaplıdır.,correct,no,
 A04,A,P1,How many nations have territory in the Amazon region?,nine,en,Nine nations.,correct,no,
