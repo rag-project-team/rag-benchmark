@@ -1,0 +1,7 @@
+﻿scope,label,n_rows,n_agree,raw_agreement,cohen_kappa
+all,correctness,39,39,1.0,undefined
+all,hallucination,39,39,1.0,undefined
+en,correctness,19,19,1.0,undefined
+en,hallucination,19,19,1.0,undefined
+tr,correctness,20,20,1.0,undefined
+tr,hallucination,20,20,1.0,undefined
