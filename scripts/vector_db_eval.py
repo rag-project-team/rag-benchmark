@@ -71,9 +71,12 @@ class NumpyDB:
 class FaissDB:
     name, search_type = "faiss", "tam (IndexFlatIP)"
 
+    def __init__(self):
+        import faiss  # burada yüklenir ki paketin yüklenme süresi indeksleme süresine girmesin
+        self.faiss = faiss
+
     def build(self, vecs):
-        import faiss
-        self.index = faiss.IndexFlatIP(vecs.shape[1])
+        self.index = self.faiss.IndexFlatIP(vecs.shape[1])
         self.index.add(np.ascontiguousarray(vecs, dtype=np.float32))
 
     def search(self, q, k):
